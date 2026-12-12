@@ -4,6 +4,8 @@
     <TargetFramework>net80</TargetFramework>
     <IsPackable>false</IsPackable>
     <IsTestProject>true</IsTestProject>
+    <!-- Jellyfin 10.10 ships SkiaSharp 2.88.9, newer releases ship 3.x. Override with -p:SkiaVersion=... -->
+    <SkiaVersion Condition="'$(SkiaVersion)' == ''">2.88.9</SkiaVersion>
   </PropertyGroup>
 
   <ItemGroup>
@@ -16,6 +18,8 @@
     <PackageReference Include="NUnit3TestAdapter" Version="5.0.0" />
     <PackageReference Include="StyleCop.Analyzers" Version="1.1.118" />
     <PackageReference Include="System.Net.Http" Version="4.3.4" />
+    <PackageReference Include="SkiaSharp" Version="$(SkiaVersion)" />
+    <PackageReference Include="SkiaSharp.NativeAssets.Linux.NoDependencies" Version="$(SkiaVersion)" />
   </ItemGroup>
 
   <ItemGroup>
