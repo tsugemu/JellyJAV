@@ -34,6 +34,15 @@
                             <span>Enable Actresses</span>
                         </label>
                     </div>
+                    <div class="inputContainer">
+                        <label class="inputLabel inputLabelUnfocused" for="dmmApiId">DMM API ID</label>
+                        <input is="emby-input" type="text" id="dmmApiId" autocomplete="off" />
+                    </div>
+                    <div class="inputContainer">
+                        <label class="inputLabel inputLabelUnfocused" for="dmmAffiliateId">DMM Affiliate ID</label>
+                        <input is="emby-input" type="text" id="dmmAffiliateId" autocomplete="off" />
+                        <div class="fieldDescription">Get both at affiliate.dmm.com. The Affiliate ID must end in 990-999 (e.g. yourname-990).</div>
+                    </div>
                     <div>
                         <button is="emby-button" type="submit" class="raised button-submit block emby-button">
                             <span>Save</span>
@@ -50,6 +59,8 @@
                     $('#actressNameOrder').val(config.actressNameOrder).change();
                     $('#videoDisplayName').val(config.videoDisplayName).change();
                     document.getElementById('enableActresses').checked = config.enableActresses;
+                    document.getElementById('dmmApiId').value = config.DmmApiId || '';
+                    document.getElementById('dmmAffiliateId').value = config.DmmAffiliateId || '';
                 });
             });
 
@@ -58,6 +69,8 @@
                     config.actressNameOrder = $('#actressNameOrder').val();
                     config.videoDisplayName = $('#videoDisplayName').val();
                     config.enableActresses = document.getElementById('enableActresses').checked;
+                    config.DmmApiId = document.getElementById('dmmApiId').value.trim();
+                    config.DmmAffiliateId = document.getElementById('dmmAffiliateId').value.trim();
 
                     ApiClient.updatePluginConfiguration(pluginUniqueId, config).then(function (result) {
                         Dashboard.processPluginConfigurationUpdateResult(result);

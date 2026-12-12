@@ -33,5 +33,11 @@ namespace JellyfinJav
 
         /// <summary>Gets or sets a value indicating whether to enable actress metadata fetching.</summary>
         public bool EnableActresses { get; set; } = true;
+
+        /// <summary>Gets or sets the DMM/FANZA affiliate API ID.</summary>
+        public string DmmApiId { get; set; } = string.Empty;
+
+        /// <summary>Gets or sets the DMM/FANZA affiliate ID (must end in 990-999).</summary>
+        public string DmmAffiliateId { get; set; } = string.Empty;
     }
 }
