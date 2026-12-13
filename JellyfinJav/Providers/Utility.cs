@@ -14,6 +14,12 @@ namespace JellyfinJav.Providers
     /// <summary>A general utility class for random functions.</summary>
     public static class Utility
     {
+        // "ABP-200", "some text abp-200 more text"
+        private static readonly Regex HyphenCodeRx = new Regex(@"([A-Za-z]+)-(\d+)", RegexOptions.Compiled);
+
+        // "abp200", "ABP200.mkv"
+        private static readonly Regex CompactCodeRx = new Regex(@"(?<![A-Za-z])([A-Za-z]{2,6})(\d{3,5})(?!\d)", RegexOptions.Compiled);
+
         /// <summary>
         /// When setting the video title in a Provider, we lose the JAV code details in MovieInfo.
         /// So this is used to retrieve the JAV code to then be able to search using a different Provider.
@@ -23,6 +29,12 @@ namespace JellyfinJav.Providers
         /// <returns>The video's original title.</returns>
         public static string GetVideoOriginalTitle(MovieInfo info, ILibraryManager libraryManager)
         {
+            // An empty name would match any item in the library.
+            if (string.IsNullOrEmpty(info.Name))
+            {
+                return info.Name ?? string.Empty;
+            }
+
             var searchQuery = new InternalItemsQuery
             {
                 Name = info.Name,
@@ -37,25 +49,26 @@ namespace JellyfinJav.Providers
             return result.OriginalTitle ?? result.Name;
         }
 
-        /// <summary>Extracts the jav code from a video's filename.</summary>
-        /// <param name="filename">The video's filename.</param>
-        /// <returns>The video's jav code.</returns>
-        public static string? ExtractCodeFromFilename(string filename)
+        /// <summary>Extracts the jav code from a video's name, filename or path.</summary>
+        /// <param name="filename">The video's name, filename or path. Ex: "some text abp-200.mkv".</param>
+        /// <returns>The normalized jav code (ex: "ABP-200"), or null if none is found.</returns>
+        public static string? ExtractCodeFromFilename(string? filename)
         {
-            var rx = new Regex(@"([A-Za-z]+)-(\d+)", RegexOptions.Compiled);
-            var match = rx.Match(filename);
-            if (match.Success)
+            if (string.IsNullOrWhiteSpace(filename))
             {
-                string letters = match.Groups[1].Value;
-                string digits = match.Groups[2].Value;
-
-                // Convert lowercase letters to uppercase
-                letters = letters.ToUpper();
-
-                return $"{letters}-{digits}"; // Include hyphen between letters and digits
+                return null;
             }
 
-            return filename;
+            // Only look at the last path segment so folder names don't get picked up.
+            var name = filename.Substring(filename.LastIndexOfAny(new[] { '/', '\\' }) + 1);
+
+            var match = HyphenCodeRx.Match(name);
+            if (!match.Success)
+            {
+                match = CompactCodeRx.Match(name);
+            }
+
+            return match.Success ? Api.JavCode.Normalize(match.Groups[1].Value + "-" + match.Groups[2].Value) : null;
         }
 
         /// <summary>Creates a video's display name according to the plugin's selected configuration.</summary>
