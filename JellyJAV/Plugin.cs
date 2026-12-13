@@ -26,7 +26,7 @@ namespace JellyJAV
         public override string Name => "JellyJAV";
 
         /// <inheritdoc />
-        public override Guid Id => Guid.Parse("1d5fffc2-1028-4553-9660-bd4966899e44");
+        public override Guid Id => Guid.Parse("a8363e2f-5990-421a-b73e-16bb1630f40c");
 
         /// <inheritdoc />
         public IEnumerable<PluginPageInfo> GetPages()
