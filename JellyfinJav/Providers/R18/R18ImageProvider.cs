@@ -63,7 +63,7 @@ namespace JellyfinJav.Providers.R18Provider
                 return Array.Empty<RemoteImageInfo>();
             }
 
-            this.logger.LogInformation("[JellyfinJav] Offering cover {Url} for {Id}", primaryImage, id);
+            this.logger.LogInformation("[JellyJAV] Offering cover {Url} for {Id}", primaryImage, id);
 
             return new[]
             {
@@ -92,7 +92,7 @@ namespace JellyfinJav.Providers.R18Provider
             var httpResponse = await HttpClient.GetAsync(url, cancelToken).ConfigureAwait(false);
             if (!httpResponse.IsSuccessStatusCode)
             {
-                logger.LogWarning("[JellyfinJav] Cover {Url} returned HTTP {Status}", url, (int)httpResponse.StatusCode);
+                logger.LogWarning("[JellyJAV] Cover {Url} returned HTTP {Status}", url, (int)httpResponse.StatusCode);
                 return httpResponse;
             }
 
@@ -103,18 +103,18 @@ namespace JellyfinJav.Providers.R18Provider
             {
                 if (cropped is not null)
                 {
-                    logger.LogInformation("[JellyfinJav] Cover {Url} cropped to front cover ({Before} -> {After} bytes)", url, original.Length, cropped.Length);
+                    logger.LogInformation("[JellyJAV] Cover {Url} cropped to front cover ({Before} -> {After} bytes)", url, original.Length, cropped.Length);
                     httpResponse.Content = new ByteArrayContent(cropped);
                     httpResponse.Content.Headers.ContentType = new MediaTypeHeaderValue("image/jpeg");
                     return httpResponse;
                 }
 
-                logger.LogInformation("[JellyfinJav] Cover {Url} is already a poster, not cropped", url);
+                logger.LogInformation("[JellyJAV] Cover {Url} is already a poster, not cropped", url);
             }
             else
             {
                 logger.LogWarning(
-                    "[JellyfinJav] Couldn't crop cover {Url}, using the full image. {Reason}",
+                    "[JellyJAV] Couldn't crop cover {Url}, using the full image. {Reason}",
                     url,
                     CoverCropper.LoadError ?? string.Empty);
             }

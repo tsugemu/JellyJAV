@@ -17,9 +17,9 @@ timestamp = datetime.now().strftime("%Y-%m-%dT%H:%M:%SZ")
 meta = {
     "category": "Metadata",
     "guid": "1d5fffc2-1028-4553-9660-bd4966899e44",
-    "name": "JellyfinJav",
+    "name": "JellyJAV",
     "description": "JAV metadata providers for Jellyfin.",
-    "owner": "Kyuhaku",
+    "owner": "tsugemu",
     "overview": "JAV metadata providers for Jellyfin.",
     "targetAbi": f"{targetAbi}.0",
     "timestamp": timestamp,
@@ -40,13 +40,13 @@ subprocess.run([
 shutil.copy("JellyfinJav/bin/Release/net80/JellyfinJav.dll", f"release/{version}/")
 shutil.copy(f"{Path.home()}/.nuget/packages/anglesharp/1.1.2/lib/netstandard2.0/AngleSharp.dll", f"release/{version}/")
 
-shutil.make_archive(f"release/jellyfinjav_{version}", "zip", f"release/{version}/")
+shutil.make_archive(f"release/jellyjav_{version}", "zip", f"release/{version}/")
 
 entry = {
-    "checksum": md5(open(f"release/jellyfinjav_{version}.zip", "rb").read()).hexdigest(),
+    "checksum": md5(open(f"release/jellyjav_{version}.zip", "rb").read()).hexdigest(),
     "changelog": "",
     "targetAbi": f"{targetAbi}.0",
-    "sourceUrl": f"https://github.com/Kyuhaku/JellyfinJAV/releases/download/{version}/jellyfinjav_{version}.zip",
+    "sourceUrl": f"https://github.com/tsugemu/JellyJAV/releases/download/{version}/jellyjav_{version}.zip",
     "timestamp": timestamp,
     "version": version
 }

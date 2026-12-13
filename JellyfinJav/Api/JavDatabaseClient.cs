@@ -218,7 +218,7 @@ namespace JellyfinJav.Api
                 Timeout = TimeSpan.FromSeconds(30),
             };
             var version = typeof(JavDatabaseClient).Assembly.GetName().Version?.ToString(3) ?? "dev";
-            client.DefaultRequestHeaders.UserAgent.ParseAdd($"Mozilla/5.0 (compatible; JellyfinJav/{version}; +https://github.com/Kyuhaku/JellyfinJAV)");
+            client.DefaultRequestHeaders.UserAgent.ParseAdd($"Mozilla/5.0 (compatible; JellyJAV/{version}; +https://github.com/tsugemu/JellyJAV)");
             client.DefaultRequestHeaders.AcceptLanguage.ParseAdd("en-US,en;q=0.9");
             return client;
         }

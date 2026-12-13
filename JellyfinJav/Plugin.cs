@@ -7,7 +7,7 @@ namespace JellyfinJav
     using MediaBrowser.Model.Plugins;
     using MediaBrowser.Model.Serialization;
 
-    /// <summary>JellyfinJav Plugin.</summary>
+    /// <summary>JellyJAV plugin.</summary>
     public class Plugin : BasePlugin<PluginConfiguration>, IHasWebPages
     {
         /// <summary>Initializes a new instance of the <see cref="Plugin"/> class.</summary>
@@ -23,7 +23,7 @@ namespace JellyfinJav
         public static Plugin? Instance { get; private set; }
 
         /// <inheritdoc />
-        public override string Name => "Jellfin JAV";
+        public override string Name => "JellyJAV";
 
         /// <inheritdoc />
         public override Guid Id => Guid.Parse("1d5fffc2-1028-4553-9660-bd4966899e44");

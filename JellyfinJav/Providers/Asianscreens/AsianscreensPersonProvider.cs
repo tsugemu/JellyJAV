@@ -45,7 +45,7 @@ namespace JellyfinJav.Providers.AsianscreensProvider
         /// <inheritdoc />
         public async Task<MetadataResult<Person>> GetMetadata(PersonLookupInfo info, CancellationToken cancellationToken)
         {
-            this.logger.LogInformation("[JellyfinJav] Asianscreens - Scanning: " + info.Name);
+            this.logger.LogInformation("[JellyJAV] Asianscreens - Scanning: " + info.Name);
 
             Api.Actress? actress;
             if (info.ProviderIds.ContainsKey("Asianscreens"))
