@@ -1,19 +1,19 @@
 [
     {
         "category": "Metadata",
-        "guid": "1d5fffc2-1028-4553-9660-bd4966899e44",
+        "guid": "a8363e2f-5990-421a-b73e-16bb1630f40c",
         "name": "JellyJAV",
         "description": "JAV metadata providers for Jellyfin.",
         "owner": "tsugemu",
         "overview": "JAV metadata providers for Jellyfin.",
         "versions": [
             {
-                "checksum": "0bf0494784c79ae7028cc73d0083f454",
+                "checksum": "263df7d51b73bf375fde2a3addc1b02b",
                 "changelog": "",
                 "targetAbi": "10.10.7.0",
-                "sourceUrl": "https://github.com/tsugemu/JellyJAV/releases/download/2026.12.12.0/jellyjav_2026.12.12.0.zip",
-                "timestamp": "2026-12-13T05:14:27Z",
-                "version": "2026.12.12.0"
+                "sourceUrl": "https://github.com/tsugemu/JellyJAV/releases/download/1.0.0.0/jellyjav_1.0.0.0.zip",
+                "timestamp": "2026-12-13T05:54:46Z",
+                "version": "1.0.0.0"
             }
         ]
     }

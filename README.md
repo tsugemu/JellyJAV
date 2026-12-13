@@ -13,13 +13,15 @@ Covers come from DMM. Wide jacket scans (back + front) are cropped to the front 
 ### Installation
 Requires Jellyfin 10.10.7 or newer.
 
+If the original JellyfinJav plugin is installed, uninstall it first. JellyJAV is a separate plugin and both would register the same metadata providers (R18, Asianscreens, Warashi). Videos already matched keep their IDs.
+
 **From the plugin repository:** in Jellyfin, open Dashboard → Plugins → Repositories and add
 `https://raw.githubusercontent.com/tsugemu/JellyJAV/master/manifest.json`
 
 **Manually:**
 1. Download `jellyjav_<version>.zip` from the [releases page](https://github.com/tsugemu/JellyJAV/releases), or build it yourself (see [Packaging](#packaging)).
 2. Unzip it into a new folder inside Jellyfin's `plugins` directory, e.g. `plugins/JellyJAV_<version>/`. It must contain `JellyJAV.dll`, `AngleSharp.dll` and `meta.json`.
-3. Delete any older `JellyJAV_*` folders, and any `JellyfinJav_*` folder left from the old plugin. Jellyfin loads only one copy, and an old one with the same version number can win.
+3. Delete any older `JellyJAV_*` folders. Jellyfin loads only one copy, and an old one with the same version number can win.
 4. Restart Jellyfin.
 
 ### Optional: DMM API fallback

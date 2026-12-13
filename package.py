@@ -16,7 +16,7 @@ timestamp = datetime.now().strftime("%Y-%m-%dT%H:%M:%SZ")
 
 meta = {
     "category": "Metadata",
-    "guid": "1d5fffc2-1028-4553-9660-bd4966899e44",
+    "guid": "a8363e2f-5990-421a-b73e-16bb1630f40c",
     "name": "JellyJAV",
     "description": "JAV metadata providers for Jellyfin.",
     "owner": "tsugemu",
