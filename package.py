@@ -53,7 +53,7 @@ entry = {
 
 manifest = json.loads(open("manifest.json", "r").read())
 
-if manifest[0]["versions"][0]["version"] == version:
+if manifest[0]["versions"] and manifest[0]["versions"][0]["version"] == version:
     del manifest[0]["versions"][0]
 
 manifest[0]["versions"].insert(0, entry)
