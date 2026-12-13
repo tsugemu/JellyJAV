@@ -4,128 +4,16 @@
         "guid": "1d5fffc2-1028-4553-9660-bd4966899e44",
         "name": "JellyJAV",
         "description": "JAV metadata providers for Jellyfin.",
-        "owner": "kyuhaku (current), imaginary-upside (former)",
+        "owner": "tsugemu",
         "overview": "JAV metadata providers for Jellyfin.",
         "versions": [
             {
-                "checksum": "a286e17d15611ce24d0a880c7f85589b",
+                "checksum": "0bf0494784c79ae7028cc73d0083f454",
                 "changelog": "",
                 "targetAbi": "10.10.7.0",
-                "sourceUrl": "https://github.com/Kyuhaku/JellyfinJAV/releases/download/2025.05.17/jellyfinjav_2025.05.17.zip",
-                "timestamp": "2025-07-01T09:07:54Z",
-                "version": "2025.05.17"
-            },
-            {
-                "checksum": "4885a94203721100b917aa434cc265dd",
-                "changelog": "",
-                "targetAbi": "10.10.7.0",
-                "sourceUrl": "https://github.com/Kyuhaku/JellyfinJAV/releases/download/2025.05.07/jellyfinjav_2025.05.07.zip",
-                "timestamp": "2025-05-07T00:33:17Z",
-                "version": "2025.05.07"
-            },
-            {
-                "checksum": "7e40df146f0a1f014605d83fbe0e6fb7",
-                "changelog": "",
-                "targetAbi": "10.10.7.0",
-                "sourceUrl": "https://github.com/Kyuhaku/JellyfinJAV/releases/download/2025.02.11/jellyfinjav_2025.02.11.zip",
-                "timestamp": "2025-05-07T00:24:32Z",
-                "version": "2025.02.11"
-            },
-            {
-                "checksum": "19987d217e103427269ae565a8292d80",
-                "changelog": "",
-                "targetAbi": "10.10.0.0",
-                "sourceUrl": "https://github.com/Kyuhaku/JellyfinJAV/releases/download/2024.05.29.1/jellyfinjav_2024.05.29.1.zip",
-                "timestamp": "2025-02-11T02:13:26Z",
-                "version": "2024.05.29.1"
-            },
-            {
-                "checksum": "47b776b54a686b19e44b47a37dda3a66",
-                "changelog": "",
-                "targetAbi": "10.7.1.0",
-                "sourceUrl": "https://github.com/Kyuhaku/JellyfinJAV/releases/download/2024.04.16.3/jellyfinjav_2024.04.16.3.zip",
-                "timestamp": "2024-05-29T13:55:50Z",
-                "version": "2024.04.16.3"
-            },
-            {
-                "checksum": "2f9d6ec5119f50706f9c0b689d30a7a5",
-                "changelog": "",
-                "targetAbi": "10.7.1.0",
-                "sourceUrl": "https://github.com/Kyuhaku/JellyfinJAV/releases/download/2024.04.16.2/jellyfinjav_2024.04.16.2.zip",
-                "timestamp": "2024-04-16T06:42:01Z",
-                "version": "2024.04.16.2"
-            },
-            {
-                "checksum": "bfa2f82073dd91d6f011ec3a3d65bb86",
-                "changelog": "",
-                "targetAbi": "10.7.1.0",
-                "sourceUrl": "https://github.com/Kyuhaku/JellyfinJAV/releases/download/2024.04.16.1/jellyfinjav_2024.04.16.1.zip",
-                "timestamp": "2024-04-16T05:28:54Z",
-                "version": "2024.04.16.1"
-            },
-            {
-                "checksum": "ca5b76072aacc929918b33b4642295d1",
-                "changelog": "",
-                "targetAbi": "10.7.1.0",
-                "sourceUrl": "https://github.com/Kyuhaku/JellyfinJAV/releases/download/2024.04.16.0/jellyfinjav_2024.04.16.0.zip",
-                "timestamp": "2024-04-16T05:16:05Z",
-                "version": "2024.04.16.0"
-            },
-            {
-                "checksum": "adac030aa7260c8934e3b94615267543",
-                "changelog": "",
-                "targetAbi": "10.7.1.0",
-                "sourceUrl": "https://github.com/imaginary-upside/JellyfinJav/releases/download/2021.04.04.0/jellyfinjav_2021.04.04.0.zip",
-                "timestamp": "2021-04-04T10:59:24Z",
-                "version": "2021.04.04.0"
-            },
-            {
-                "checksum": "70379437f467f0da5fec84d6cd9d6ce5",
-                "changelog": "",
-                "targetAbi": "10.7.0.0",
-                "sourceUrl": "https://github.com/imaginary-upside/JellyfinJav/releases/download/2021.03.14.0/jellyfinjav_2021.03.14.0.zip",
-                "timestamp": "2021-03-14T05:05:04Z",
-                "version": "2021.03.14.0"
-            },
-            {
-                "checksum": "fed7e03fd29d86f394312dd63a9dbe74",
-                "changelog": "",
-                "targetAbi": "10.7.0.0",
-                "sourceUrl": "https://github.com/imaginary-upside/JellyfinJav/releases/download/2020.03.14.0/jellyfinjav_2020.03.14.0.zip",
-                "timestamp": "2021-03-14T04:34:01Z",
-                "version": "2020.03.14.0"
-            },
-            {
-                "checksum": "668680e14eced5ff6dda55da8052d21d",
-                "changelog": "",
-                "targetAbi": "10.7.0.0",
-                "sourceUrl": "https://github.com/imaginary-upside/JellyfinJav/releases/download/2020.01.30.1/jellyfinjav_2020.01.30.1.zip",
-                "timestamp": "2021-01-30T11:39:27Z",
-                "version": "2020.01.30.1"
-            },
-            {
-                "checksum": "02e72351bb12e3657ec76a24230a51a5",
-                "changelog": "Support video title customization.",
-                "targetAbi": "10.6.0.0",
-                "sourceUrl": "https://github.com/imaginary-upside/JellyfinJav/releases/download/0.4.2/jellyfinjav_0.4.2.zip",
-                "timestamp": "2020-09-20T21:30:00Z",
-                "version": "0.4.2"
-            },
-            {
-                "checksum": "7c1e129404b076dea4fe060708d22197",
-                "changelog": "",
-                "targetAbi": "10.6.0.0",
-                "sourceUrl": "https://github.com/imaginary-upside/JellyfinJav/releases/download/0.4.1/jellyfinjav_0.4.1.zip",
-                "timestamp": "2020-07-24T17:12:10Z",
-                "version": "0.4.1"
-            },
-            {
-                "checksum": "9d9b35812c085a1f16653d8dea10c947",
-                "changelog": "",
-                "targetAbi": "10.6.0.0",
-                "sourceUrl": "https://github.com/imaginary-upside/JellyfinJav/releases/download/0.4.0/jellyfinjav_0.4.zip",
-                "timestamp": "2020-07-22T02:18:45Z",
-                "version": "0.4"
+                "sourceUrl": "https://github.com/tsugemu/JellyJAV/releases/download/2026.12.12.0/jellyjav_2026.12.12.0.zip",
+                "timestamp": "2026-12-13T05:14:27Z",
+                "version": "2026.12.12.0"
             }
         ]
     }
