@@ -1,4 +1,4 @@
-namespace JellyfinJav.Providers.R18Provider
+namespace JellyJAV.Providers.R18Provider
 {
     using System;
     using System.Collections.Generic;
@@ -8,7 +8,7 @@ namespace JellyfinJav.Providers.R18Provider
     using System.Threading;
     using System.Threading.Tasks;
     using Jellyfin.Data.Enums;
-    using JellyfinJav.Api;
+    using JellyJAV.Api;
     using MediaBrowser.Controller.Entities;
     using MediaBrowser.Controller.Entities.Movies;
     using MediaBrowser.Controller.Library;

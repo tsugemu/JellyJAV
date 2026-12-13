@@ -18,8 +18,8 @@ Requires Jellyfin 10.10.7 or newer.
 
 **Manually:**
 1. Download `jellyjav_<version>.zip` from the [releases page](https://github.com/tsugemu/JellyJAV/releases), or build it yourself (see [Packaging](#packaging)).
-2. Unzip it into a new folder inside Jellyfin's `plugins` directory, e.g. `plugins/JellyJAV_<version>/`. It must contain `JellyfinJav.dll`, `AngleSharp.dll` and `meta.json`.
-3. Delete any older `JellyJAV_*` or `JellyfinJav_*` folders. Jellyfin loads only one copy, and an old one with the same version number can win.
+2. Unzip it into a new folder inside Jellyfin's `plugins` directory, e.g. `plugins/JellyJAV_<version>/`. It must contain `JellyJAV.dll`, `AngleSharp.dll` and `meta.json`.
+3. Delete any older `JellyJAV_*` folders, and any `JellyfinJav_*` folder left from the old plugin. Jellyfin loads only one copy, and an old one with the same version number can win.
 4. Restart Jellyfin.
 
 ### Optional: DMM API fallback
@@ -61,12 +61,12 @@ If a cover isn't cropped, Jellyfin is probably using a local image instead (a `p
 
 Without a local .NET SDK:
 
-    $ docker run --rm -v "$PWD":/src -w /src mcr.microsoft.com/dotnet/sdk:8.0 dotnet build JellyfinJav/JellyfinJav.csproj -c Release
+    $ docker run --rm -v "$PWD":/src -w /src mcr.microsoft.com/dotnet/sdk:8.0 dotnet build JellyJAV/JellyJAV.csproj -c Release
 
 ### Tests
     $ cd Tests && dotnet test
 
-Tests that hit live sites are skipped by default. Set `JELLYFINJAV_LIVE=1` to run the javdatabase.com ones, and `DMM_API_ID` / `DMM_AFFILIATE_ID` for the DMM one.
+Tests that hit live sites are skipped by default. Set `JELLYJAV_LIVE=1` to run the javdatabase.com ones, and `DMM_API_ID` / `DMM_AFFILIATE_ID` for the DMM one.
 
 ### Packaging
     $ python package.py

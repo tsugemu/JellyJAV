@@ -7,11 +7,11 @@
 </head>
 
 <body>
-    <div id="JellyfinJavConfigPage" data-role="page" class="page type-interior pluginConfigurationPage"
+    <div id="JellyJAVConfigPage" data-role="page" class="page type-interior pluginConfigurationPage"
         data-require="emby-input,emby-button,emby-select,emby-checkbox">
         <div data-role="content">
             <div class="content-primary">
-                <form id="JellyfinJavConfigForm">
+                <form id="JellyJAVConfigForm">
                     <div class="selectContainer">
                         <label class="selectLabel" for="actressNameOrder">Actress Name Order</label>
                         <select is="emby-select" id="actressNameOrder" name="actressNameOrder"
@@ -54,7 +54,7 @@
         <script type="text/javascript">
             var pluginUniqueId = '1d5fffc2-1028-4553-9660-bd4966899e44';
 
-            $('#JellyfinJavConfigPage').on('pageshow', () => {
+            $('#JellyJAVConfigPage').on('pageshow', () => {
                 ApiClient.getPluginConfiguration(pluginUniqueId).then(config => {
                     $('#actressNameOrder').val(config.actressNameOrder).change();
                     $('#videoDisplayName').val(config.videoDisplayName).change();
@@ -64,7 +64,7 @@
                 });
             });
 
-            $('#JellyfinJavConfigForm').on('submit', function () {
+            $('#JellyJAVConfigForm').on('submit', function () {
                 ApiClient.getPluginConfiguration(pluginUniqueId).then(config => {
                     config.actressNameOrder = $('#actressNameOrder').val();
                     config.videoDisplayName = $('#videoDisplayName').val();

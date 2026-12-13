@@ -2,7 +2,7 @@ namespace Tests
 {
     using System;
     using System.Threading.Tasks;
-    using JellyfinJav.Api;
+    using JellyJAV.Api;
     using NUnit.Framework;
 
     [TestFixture]
@@ -51,13 +51,13 @@ namespace Tests
             Assert.That(JavDatabaseClient.ParsePage("<html><body><h1>Not found</h1></body></html>").HasValue, Is.False);
         }
 
-        // Live tests hit javdatabase.com. Set JELLYFINJAV_LIVE=1 to run them.
+        // Live tests hit javdatabase.com. Set JELLYJAV_LIVE=1 to run them.
         [Test]
         public async Task TestLiveSearchAndLoad()
         {
-            if (Environment.GetEnvironmentVariable("JELLYFINJAV_LIVE") != "1")
+            if (Environment.GetEnvironmentVariable("JELLYJAV_LIVE") != "1")
             {
-                Assert.Ignore("JELLYFINJAV_LIVE not set.");
+                Assert.Ignore("JELLYJAV_LIVE not set.");
             }
 
             var byCode = await JavDatabaseClient.SearchFirst("ssni643");

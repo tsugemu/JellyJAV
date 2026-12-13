@@ -4,7 +4,7 @@ namespace Tests
     using System.Linq;
     using System.Text.Json.Nodes;
     using System.Threading.Tasks;
-    using JellyfinJav.Api;
+    using JellyJAV.Api;
     using NUnit.Framework;
 
     [TestFixture]

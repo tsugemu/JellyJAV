@@ -1,4 +1,4 @@
-namespace JellyfinJav.Api
+namespace JellyJAV.Api
 {
     using System;
     using System.Text.Json.Serialization;

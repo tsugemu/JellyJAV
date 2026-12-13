@@ -1,4 +1,4 @@
-namespace JellyfinJav
+namespace JellyJAV
 {
     using System;
     using System.Collections.Generic;

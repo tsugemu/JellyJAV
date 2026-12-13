@@ -1,4 +1,4 @@
-namespace JellyfinJav.Providers
+namespace JellyJAV.Providers
 {
     using MediaBrowser.Controller.Entities;
     using MediaBrowser.Controller.Library;

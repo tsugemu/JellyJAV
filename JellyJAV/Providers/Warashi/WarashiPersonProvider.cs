@@ -1,11 +1,11 @@
-namespace JellyfinJav.Providers.AsianscreensProvider
+namespace JellyJAV.Providers.AsianscreensProvider
 {
     using System.Collections.Generic;
     using System.Linq;
     using System.Net.Http;
     using System.Threading;
     using System.Threading.Tasks;
-    using JellyfinJav.Api;
+    using JellyJAV.Api;
     using MediaBrowser.Controller.Entities;
     using MediaBrowser.Controller.Providers;
     using MediaBrowser.Model.Providers;

@@ -8,7 +8,7 @@ import re
 import subprocess
 import shutil
 
-tree = ET.parse("JellyfinJav/JellyfinJav.csproj")
+tree = ET.parse("JellyJAV/JellyJAV.csproj")
 version = tree.find("./PropertyGroup/AssemblyVersion").text
 targetAbi = tree.find("./ItemGroup/*[@Include='Jellyfin.Controller']").attrib["Version"]
 targetAbi = re.sub(r"-w+", "", targetAbi) # Remove trailing release candidate version.
@@ -32,12 +32,12 @@ print(json.dumps(meta, indent=4), file=open(f"release/{version}/meta.json", "w")
 subprocess.run([
     "dotnet",
     "build",
-    "JellyfinJav/JellyfinJav.csproj",
+    "JellyJAV/JellyJAV.csproj",
     "--configuration",
     "Release"
 ])
 
-shutil.copy("JellyfinJav/bin/Release/net80/JellyfinJav.dll", f"release/{version}/")
+shutil.copy("JellyJAV/bin/Release/net80/JellyJAV.dll", f"release/{version}/")
 shutil.copy(f"{Path.home()}/.nuget/packages/anglesharp/1.1.2/lib/netstandard2.0/AngleSharp.dll", f"release/{version}/")
 
 shutil.make_archive(f"release/jellyjav_{version}", "zip", f"release/{version}/")

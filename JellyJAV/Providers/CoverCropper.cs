@@ -1,4 +1,4 @@
-namespace JellyfinJav.Providers
+namespace JellyJAV.Providers
 {
     using System;
     using System.Linq;

@@ -1,7 +1,7 @@
 #!/bin/sh
 set -e
 
-(cd JellyfinJav; dotnet build)
+(cd JellyJAV; dotnet build)
 mkdir -p ./docker-config/plugins
 docker-compose kill
 docker-compose up -d
