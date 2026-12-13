@@ -1,4 +1,4 @@
-# JellyfinJav
+# JellyJAV
 JAV metadata providers for Jellyfin. Don't expect perfection.
 
 # Metadata Providers
@@ -17,9 +17,9 @@ Requires Jellyfin 10.10.7 or newer.
 `https://raw.githubusercontent.com/tsugemu/JellyJAV/master/manifest.json`
 
 **Manually:**
-1. Download `jellyfinjav_<version>.zip` from the [releases page](https://github.com/tsugemu/JellyJAV/releases), or build it yourself (see [Packaging](#packaging)).
-2. Unzip it into a new folder inside Jellyfin's `plugins` directory, e.g. `plugins/JellyfinJav_<version>/`. It must contain `JellyfinJav.dll`, `AngleSharp.dll` and `meta.json`.
-3. Delete any older `JellyfinJav_*` folders. Jellyfin loads only one copy, and an old one with the same version number can win.
+1. Download `jellyjav_<version>.zip` from the [releases page](https://github.com/tsugemu/JellyJAV/releases), or build it yourself (see [Packaging](#packaging)).
+2. Unzip it into a new folder inside Jellyfin's `plugins` directory, e.g. `plugins/JellyJAV_<version>/`. It must contain `JellyJAV.dll`, `AngleSharp.dll` and `meta.json`.
+3. Delete any older `JellyJAV_*` folders, and any `JellyfinJav_*` folder left from the old plugin. Jellyfin loads only one copy, and an old one with the same version number can win.
 4. Restart Jellyfin.
 
 ### Optional: DMM API fallback
@@ -27,7 +27,7 @@ Videos are looked up on javdatabase.com first, which needs no account. If a vide
 
 1. Register at https://affiliate.dmm.com and create an API ID (account approval can take a few days).
 2. Create an Affiliate ID ending in `990`-`999` (e.g. `yourname-990`); the API rejects other suffixes.
-3. In Jellyfin, open Dashboard → Plugins → JellyfinJav and fill in **DMM API ID** and **DMM Affiliate ID**.
+3. In Jellyfin, open Dashboard → Plugins → JellyJAV and fill in **DMM API ID** and **DMM Affiliate ID**.
 
 DMM returns titles, genres, studios and actress names in Japanese. Leave both fields empty to skip it.
 
@@ -45,7 +45,7 @@ The video code is read from the file name, or from the file path when Jellyfin p
 * some random text abp-200 more random text.mkv
 
 ### Troubleshooting
-Every lookup is logged in Jellyfin's log with the `[JellyfinJav]` prefix: what was searched, whether it was found, and which cover was offered and cropped.
+Every lookup is logged in Jellyfin's log with the `[JellyJAV]` prefix: what was searched, whether it was found, and which cover was offered and cropped.
 
 If a cover isn't cropped, Jellyfin is probably using a local image instead (a `poster.jpg`/`folder.jpg` next to the video, or one embedded in the file). Remove it, or use "Refresh metadata" with "Replace existing images".
 
@@ -61,12 +61,12 @@ If a cover isn't cropped, Jellyfin is probably using a local image instead (a `p
 
 Without a local .NET SDK:
 
-    $ docker run --rm -v "$PWD":/src -w /src mcr.microsoft.com/dotnet/sdk:8.0 dotnet build JellyfinJav/JellyfinJav.csproj -c Release
+    $ docker run --rm -v "$PWD":/src -w /src mcr.microsoft.com/dotnet/sdk:8.0 dotnet build JellyJAV/JellyJAV.csproj -c Release
 
 ### Tests
     $ cd Tests && dotnet test
 
-Tests that hit live sites are skipped by default. Set `JELLYFINJAV_LIVE=1` to run the javdatabase.com ones, and `DMM_API_ID` / `DMM_AFFILIATE_ID` for the DMM one.
+Tests that hit live sites are skipped by default. Set `JELLYJAV_LIVE=1` to run the javdatabase.com ones, and `DMM_API_ID` / `DMM_AFFILIATE_ID` for the DMM one.
 
 ### Packaging
     $ python package.py

@@ -1,42 +1,42 @@
-namespace JellyfinJav.Providers.AsianscreensProvider
+namespace JellyJAV.Providers.AsianscreensProvider
 {
     using System.Collections.Generic;
     using System.Linq;
     using System.Net.Http;
     using System.Threading;
     using System.Threading.Tasks;
+    using JellyJAV.Api;
     using MediaBrowser.Controller.Entities;
     using MediaBrowser.Controller.Providers;
     using MediaBrowser.Model.Providers;
     using Microsoft.Extensions.Logging;
 
-    /// <summary>The provider for Asianscreens actresses.</summary>
-    public class AsianscreensPersonProvider : IRemoteMetadataProvider<Person, PersonLookupInfo>
+    /// <summary>The provider for Warashi actresses.</summary>
+    public class WarashiPersonProvider : IRemoteMetadataProvider<Person, PersonLookupInfo>
     {
         private static readonly HttpClient HttpClient = new HttpClient();
-        private static readonly Api.AsianscreensClient Client = new Api.AsianscreensClient();
-        private readonly ILogger<AsianscreensPersonProvider> logger;
+        private readonly ILogger<WarashiPersonProvider> logger;
 
-        /// <summary>Initializes a new instance of the <see cref="AsianscreensPersonProvider"/> class.</summary>
+        /// <summary>Initializes a new instance of the <see cref="WarashiPersonProvider"/> class.</summary>
         /// <param name="logger">Instance of the <see cref="ILogger" />.</param>
-        public AsianscreensPersonProvider(ILogger<AsianscreensPersonProvider> logger)
+        public WarashiPersonProvider(ILogger<WarashiPersonProvider> logger)
         {
             this.logger = logger;
         }
 
         /// <inheritdoc />
-        public string Name => "Asianscreens";
+        public string Name => "Warashi";
 
         /// <inheritdoc />
         public async Task<IEnumerable<RemoteSearchResult>> GetSearchResults(PersonLookupInfo info, CancellationToken cancelationToken)
         {
-            return from actress in await Client.Search(info.Name).ConfigureAwait(false)
+            return from actress in await WarashiClient.Search(info.Name).ConfigureAwait(false)
                    select new RemoteSearchResult
                    {
                        Name = actress.Name,
                        ProviderIds = new Dictionary<string, string>
                        {
-                           { "Asianscreens", actress.Id },
+                           { "Warashi", actress.Id },
                        },
                        ImageUrl = actress.Cover?.ToString(),
                    };
@@ -45,16 +45,16 @@ namespace JellyfinJav.Providers.AsianscreensProvider
         /// <inheritdoc />
         public async Task<MetadataResult<Person>> GetMetadata(PersonLookupInfo info, CancellationToken cancellationToken)
         {
-            this.logger.LogInformation("[JellyfinJav] Asianscreens - Scanning: " + info.Name);
+            this.logger.LogInformation("[JellyJAV] Warashi - Scanning: " + info.Name);
 
             Api.Actress? actress;
-            if (info.ProviderIds.ContainsKey("Asianscreens"))
+            if (info.ProviderIds.ContainsKey("Warashi"))
             {
-                actress = await Client.LoadActress(info.ProviderIds["Asianscreens"]).ConfigureAwait(false);
+                actress = await WarashiClient.LoadActress(info.ProviderIds["Warashi"]).ConfigureAwait(false);
             }
             else
             {
-                actress = await Client.SearchFirst(info.Name).ConfigureAwait(false);
+                actress = await WarashiClient.SearchFirst(info.Name).ConfigureAwait(false);
             }
 
             if (!actress.HasValue)
@@ -68,7 +68,7 @@ namespace JellyfinJav.Providers.AsianscreensProvider
                 // their videos will be a challenge.
                 Item = new Person
                 {
-                    ProviderIds = new Dictionary<string, string> { { "Asianscreens", actress.Value.Id } },
+                    ProviderIds = new Dictionary<string, string> { { "Warashi", actress.Value.Id } },
                     PremiereDate = actress.Value.Birthdate,
                     ProductionLocations = new[] { actress.Value.Birthplace }.Where(i => i is string).ToArray(),
 

@@ -1,4 +1,4 @@
-namespace JellyfinJav.Providers.AsianscreensProvider
+namespace JellyJAV.Providers.AsianscreensProvider
 {
     using System;
     using System.Collections.Generic;

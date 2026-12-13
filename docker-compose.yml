@@ -6,8 +6,8 @@ services:
     volumes:
       - config:/config:z
       - ./videos:/media/videos:ro
-      - ./JellyfinJav/bin/Debug/net50/JellyfinJav.dll:/config/plugins/JellyfinJav/JellyfinJav.dll:ro
-      - ~/.nuget/packages/anglesharp/0.14.0/lib/netstandard2.0/AngleSharp.dll:/config/plugins/JellyfinJav/Anglesharp.dll:ro
+      - ./JellyJAV/bin/Debug/net80/JellyJAV.dll:/config/plugins/JellyJAV/JellyJAV.dll:ro
+      - ~/.nuget/packages/anglesharp/1.1.2/lib/netstandard2.0/AngleSharp.dll:/config/plugins/JellyJAV/AngleSharp.dll:ro
     ports:
       - 127.0.0.1:8896:8096
 

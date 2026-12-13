@@ -1,4 +1,4 @@
-namespace JellyfinJav
+namespace JellyJAV
 {
     /// <summary>A class for adding methods to the built in String class.</summary>
     public static class Extensions

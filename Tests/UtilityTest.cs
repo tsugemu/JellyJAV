@@ -1,6 +1,6 @@
 namespace Tests
 {
-    using JellyfinJav.Providers;
+    using JellyJAV.Providers;
     using NUnit.Framework;
 
     [TestFixture]

@@ -3,7 +3,7 @@ Microsoft Visual Studio Solution File, Format Version 12.00
 # Visual Studio Version 17
 VisualStudioVersion = 17.5.002.0
 MinimumVisualStudioVersion = 10.0.40219.1
-Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "JellyfinJav", "JellyfinJav\JellyfinJav.csproj", "{9C935854-2F75-4924-A165-305947383DE5}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "JellyJAV", "JellyJAV\JellyJAV.csproj", "{9C935854-2F75-4924-A165-305947383DE5}"
 EndProject
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Tests", "Tests\Tests.csproj", "{0B5322E5-53C7-4D33-B404-593FB1418881}"
 EndProject

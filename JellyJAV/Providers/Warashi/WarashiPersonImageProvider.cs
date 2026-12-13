@@ -1,11 +1,11 @@
-namespace JellyfinJav.Providers.WarashiProvider
+namespace JellyJAV.Providers.WarashiProvider
 {
     using System;
     using System.Collections.Generic;
     using System.Net.Http;
     using System.Threading;
     using System.Threading.Tasks;
-    using JellyfinJav.Api;
+    using JellyJAV.Api;
     using MediaBrowser.Controller.Entities;
     using MediaBrowser.Controller.Providers;
     using MediaBrowser.Model.Entities;

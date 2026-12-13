@@ -1,21 +1,21 @@
-namespace JellyfinJav.Providers.AsianscreensProvider
+namespace JellyJAV.Providers.WarashiProvider
 {
     using MediaBrowser.Controller.Entities;
     using MediaBrowser.Controller.Providers;
     using MediaBrowser.Model.Entities;
     using MediaBrowser.Model.Providers;
 
-    /// <summary>External ID for an Asianscreens actress.</summary>
-    public class AsianscreensExternalId : IExternalId
+    /// <summary>External ID for a Warashi actress.</summary>
+    public class WarashiExternalId : IExternalId
     {
         /// <inheritdoc />
-        public string ProviderName => "Asianscreens";
+        public string ProviderName => "Warashi";
 
         /// <inheritdoc />
-        public string Key => "Asianscreens";
+        public string Key => "Warashi";
 
         /// <inheritdoc />
-        public string UrlFormatString => "https://www.asianscreens.com/{0}.asp";
+        public string UrlFormatString => "unsupported";
 
         /// <inheritdoc />
         public ExternalIdMediaType? Type => ExternalIdMediaType.Person;

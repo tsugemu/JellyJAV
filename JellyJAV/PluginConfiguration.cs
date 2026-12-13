@@ -1,4 +1,4 @@
-namespace JellyfinJav
+namespace JellyJAV
 {
     using MediaBrowser.Model.Plugins;
 

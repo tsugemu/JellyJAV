@@ -1,4 +1,4 @@
-namespace JellyfinJav.Providers.R18Provider
+namespace JellyJAV.Providers.R18Provider
 {
     using MediaBrowser.Controller.Entities.Movies;
     using MediaBrowser.Controller.Providers;

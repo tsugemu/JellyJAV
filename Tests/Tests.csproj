@@ -23,7 +23,7 @@
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\JellyfinJav\JellyfinJav.csproj" />
+    <ProjectReference Include="..\JellyJAV\JellyJAV.csproj" />
   </ItemGroup>
 
 </Project>

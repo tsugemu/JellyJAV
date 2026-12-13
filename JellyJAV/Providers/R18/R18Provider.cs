@@ -1,4 +1,4 @@
-namespace JellyfinJav.Providers.R18Provider
+namespace JellyJAV.Providers.R18Provider
 {
     using System;
     using System.Collections.Generic;
@@ -8,7 +8,7 @@ namespace JellyfinJav.Providers.R18Provider
     using System.Threading;
     using System.Threading.Tasks;
     using Jellyfin.Data.Enums;
-    using JellyfinJav.Api;
+    using JellyJAV.Api;
     using MediaBrowser.Controller.Entities;
     using MediaBrowser.Controller.Entities.Movies;
     using MediaBrowser.Controller.Library;
@@ -52,14 +52,14 @@ namespace JellyfinJav.Providers.R18Provider
             var code = Utility.ExtractCodeFromFilename(originalTitle) ?? Utility.ExtractCodeFromFilename(info.Path);
             if (string.IsNullOrEmpty(id) && code is null)
             {
-                this.logger.LogInformation("[JellyfinJav] No jav code found in \"{Title}\" ({Path})", originalTitle, info.Path);
+                this.logger.LogInformation("[JellyJAV] No jav code found in \"{Title}\" ({Path})", originalTitle, info.Path);
                 return new MetadataResult<Movie>();
             }
 
             var video = (await this.FindVideos(id, code, cancelToken).ConfigureAwait(false)).Cast<Api.Video?>().FirstOrDefault();
             if (!video.HasValue)
             {
-                this.logger.LogInformation("[JellyfinJav] No match for \"{Title}\"", originalTitle);
+                this.logger.LogInformation("[JellyJAV] No match for \"{Title}\"", originalTitle);
                 return new MetadataResult<Movie>();
             }
 
@@ -89,7 +89,7 @@ namespace JellyfinJav.Providers.R18Provider
             var code = Utility.ExtractCodeFromFilename(info.Name) ?? Utility.ExtractCodeFromFilename(info.Path);
             if (string.IsNullOrEmpty(id) && code is null)
             {
-                this.logger.LogInformation("[JellyfinJav] No jav code found in search \"{Name}\" ({Path})", info.Name, info.Path);
+                this.logger.LogInformation("[JellyJAV] No jav code found in search \"{Name}\" ({Path})", info.Name, info.Path);
                 return Array.Empty<RemoteSearchResult>();
             }
 
@@ -140,7 +140,7 @@ namespace JellyfinJav.Providers.R18Provider
             var dmm = DmmClient.TryFromConfiguration();
             if (dmm is null)
             {
-                this.logger.LogInformation("[JellyfinJav] DMM fallback skipped (no credentials configured)");
+                this.logger.LogInformation("[JellyJAV] DMM fallback skipped (no credentials configured)");
                 return Array.Empty<Api.Video>();
             }
 
@@ -148,21 +148,21 @@ namespace JellyfinJav.Providers.R18Provider
             {
                 try
                 {
-                    this.logger.LogInformation("[JellyfinJav] DMM - Looking up {Key}", key);
+                    this.logger.LogInformation("[JellyJAV] DMM - Looking up {Key}", key);
                     var found = byId
                         ? ToList(await dmm.LoadVideo(key, cancelToken).ConfigureAwait(false))
                         : await dmm.Search(key, cancelToken).ConfigureAwait(false);
                     if (found.Count > 0)
                     {
-                        this.logger.LogInformation("[JellyfinJav] DMM - Found {Code} ({Id})", found[0].Code, found[0].Id);
+                        this.logger.LogInformation("[JellyJAV] DMM - Found {Code} ({Id})", found[0].Code, found[0].Id);
                         return found;
                     }
 
-                    this.logger.LogInformation("[JellyfinJav] DMM - No match for {Key}", key);
+                    this.logger.LogInformation("[JellyJAV] DMM - No match for {Key}", key);
                 }
                 catch (Exception e) when (IsSourceFailure(e, cancelToken))
                 {
-                    this.logger.LogWarning("[JellyfinJav] DMM - {Message}", e.Message);
+                    this.logger.LogWarning("[JellyJAV] DMM - {Message}", e.Message);
                 }
             }
 
@@ -174,26 +174,26 @@ namespace JellyfinJav.Providers.R18Provider
             var watch = Stopwatch.StartNew();
             try
             {
-                this.logger.LogInformation("[JellyfinJav] javdatabase - Looking up {Kind} {Key}", byId ? "content id" : "code", key);
+                this.logger.LogInformation("[JellyJAV] javdatabase - Looking up {Kind} {Key}", byId ? "content id" : "code", key);
                 var found = byId
                     ? ToList(await JavDatabaseClient.LoadVideo(key, cancelToken).ConfigureAwait(false))
                     : await JavDatabaseClient.Search(key, cancelToken).ConfigureAwait(false);
                 if (found.Count > 0)
                 {
-                    this.logger.LogInformation("[JellyfinJav] javdatabase - Found {Code} ({Id}) in {Ms} ms", found[0].Code, found[0].Id, watch.ElapsedMilliseconds);
+                    this.logger.LogInformation("[JellyJAV] javdatabase - Found {Code} ({Id}) in {Ms} ms", found[0].Code, found[0].Id, watch.ElapsedMilliseconds);
                     return found;
                 }
 
-                this.logger.LogInformation("[JellyfinJav] javdatabase - No match for {Key} ({Ms} ms)", key, watch.ElapsedMilliseconds);
+                this.logger.LogInformation("[JellyJAV] javdatabase - No match for {Key} ({Ms} ms)", key, watch.ElapsedMilliseconds);
             }
             catch (OperationCanceledException) when (cancelToken.IsCancellationRequested)
             {
-                this.logger.LogWarning("[JellyfinJav] javdatabase - Lookup of {Key} cancelled by Jellyfin after {Ms} ms", key, watch.ElapsedMilliseconds);
+                this.logger.LogWarning("[JellyJAV] javdatabase - Lookup of {Key} cancelled by Jellyfin after {Ms} ms", key, watch.ElapsedMilliseconds);
                 throw;
             }
             catch (Exception e)
             {
-                this.logger.LogWarning(e, "[JellyfinJav] javdatabase - Lookup of {Key} failed after {Ms} ms: {Message}", key, watch.ElapsedMilliseconds, e.Message);
+                this.logger.LogWarning(e, "[JellyJAV] javdatabase - Lookup of {Key} failed after {Ms} ms: {Message}", key, watch.ElapsedMilliseconds, e.Message);
             }
 
             return Array.Empty<Api.Video>();
@@ -240,7 +240,7 @@ namespace JellyfinJav.Providers.R18Provider
 
             if (video.Actresses == null || !video.Actresses.Any())
             {
-                this.logger.LogInformation("[JellyfinJav] R18 - No actresses found in video metadata.");
+                this.logger.LogInformation("[JellyJAV] R18 - No actresses found in video metadata.");
                 return people;
             }
 

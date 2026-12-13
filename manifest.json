@@ -2,7 +2,7 @@
     {
         "category": "Metadata",
         "guid": "1d5fffc2-1028-4553-9660-bd4966899e44",
-        "name": "JellyfinJAV",
+        "name": "JellyJAV",
         "description": "JAV metadata providers for Jellyfin.",
         "owner": "kyuhaku (current), imaginary-upside (former)",
         "overview": "JAV metadata providers for Jellyfin.",
