@@ -2,6 +2,7 @@ namespace JellyfinJav.Providers.R18Provider
 {
     using System;
     using System.Collections.Generic;
+    using System.Diagnostics;
     using System.Linq;
     using System.Net.Http;
     using System.Threading;
@@ -48,34 +49,22 @@ namespace JellyfinJav.Providers.R18Provider
             var originalTitle = Utility.GetVideoOriginalTitle(info, this.libraryManager);
             info.Name = originalTitle;
 
-            this.logger.LogInformation("[JellyfinJav] R18 - originalTitle: " + originalTitle);
-
-            Api.Video? video;
-            if (info.ProviderIds.ContainsKey("R18"))
+            info.ProviderIds.TryGetValue("R18", out var id);
+            var code = Utility.ExtractCodeFromFilename(originalTitle) ?? Utility.ExtractCodeFromFilename(info.Path);
+            if (string.IsNullOrEmpty(id) && code is null)
             {
-                video = await R18Client.LoadVideo(info.ProviderIds["R18"]).ConfigureAwait(false);
-                this.logger.LogInformation("[JellyfinJav] R18 - Scanning Video: " + video);
-            }
-            else
-            {
-                var code = Utility.ExtractCodeFromFilename(originalTitle);
-                if (code is null)
-                {
-                    this.logger.LogInformation("[JellyfinJav] R18 - Code is NULL " + code + "|" + originalTitle);
-                    return new MetadataResult<Movie>();
-                }
-
-                video = await R18Client.SearchFirst(code).ConfigureAwait(false);
-                this.logger.LogInformation("[JellyfinJav] R18 - Searching r18.dev: " + video);
-            }
-
-            if (!video.HasValue)
-            {
-                this.logger.LogInformation("[JellyfinJav] R18 - Oh Noes!" + video);
+                this.logger.LogInformation("[JellyfinJav] No jav code found in \"{Title}\" ({Path})", originalTitle, info.Path);
                 return new MetadataResult<Movie>();
             }
 
-            this.logger.LogInformation("[JellyfinJav] R18 - Found metadata: " + video);
+            var video = (await this.FindVideos(id, code, cancelToken).ConfigureAwait(false)).Cast<Api.Video?>().FirstOrDefault();
+            if (!video.HasValue)
+            {
+                this.logger.LogInformation("[JellyfinJav] No match for \"{Title}\"", originalTitle);
+                return new MetadataResult<Movie>();
+            }
+
+            var studios = string.IsNullOrEmpty(video.Value.Studio) ? Array.Empty<string>() : new[] { video.Value.Studio };
 
             return new MetadataResult<Movie>
             {
@@ -84,11 +73,12 @@ namespace JellyfinJav.Providers.R18Provider
                     OriginalTitle = info.Name,
                     Name = Utility.CreateVideoDisplayName(video.Value),
                     PremiereDate = video.Value.ReleaseDate,
+                    ProductionYear = video.Value.ReleaseDate?.Year,
                     ProviderIds = new Dictionary<string, string> { { "R18", video.Value.Id } },
-                    Studios = new[] { video.Value.Studio },
+                    Studios = studios,
                     Genres = video.Value.Genres.ToArray(),
                 },
-                People = AddActressesToPeople(video.Value),
+                People = this.AddActressesToPeople(video.Value),
                 HasMetadata = true,
             };
         }
@@ -96,37 +86,142 @@ namespace JellyfinJav.Providers.R18Provider
         /// <inheritdoc />
         public async Task<IEnumerable<RemoteSearchResult>> GetSearchResults(MovieInfo info, CancellationToken cancelToken)
         {
-            var javCode = Utility.ExtractCodeFromFilename(info.Name);
-            if (string.IsNullOrEmpty(javCode))
+            info.ProviderIds.TryGetValue("R18", out var id);
+            var code = Utility.ExtractCodeFromFilename(info.Name) ?? Utility.ExtractCodeFromFilename(info.Path);
+            if (string.IsNullOrEmpty(id) && code is null)
             {
+                this.logger.LogInformation("[JellyfinJav] No jav code found in search \"{Name}\" ({Path})", info.Name, info.Path);
                 return Array.Empty<RemoteSearchResult>();
             }
 
-            this.logger.LogInformation("[JellyfinJav] R18 - Getting Code: " + javCode);
-
-            var searchResults = await R18Client.Search(javCode);
-
-            if (searchResults == null || !searchResults.Any())
-            {
-                this.logger.LogInformation("[JellyfinJav] R18 - No results found for code: " + javCode);
-                return Array.Empty<RemoteSearchResult>(); // Return an empty collection, not null
-            }
-
-            return searchResults.Select(video => new RemoteSearchResult
-            {
-                Name = video.Code,
-                ProviderIds = new Dictionary<string, string>
-        {
-            { "R18", video.Id },
-        },
-                ImageUrl = video.Cover?.ToString(),
-            }).ToList();  // Convert to a List to avoid potential issues
+            var videos = await this.FindVideos(id, code, cancelToken).ConfigureAwait(false);
+            return videos.Select(ToSearchResult).ToList();
         }
 
         /// <inheritdoc />
         public async Task<HttpResponseMessage> GetImageResponse(string url, CancellationToken cancelToken)
         {
             return await HttpClient.GetAsync(url, cancelToken).ConfigureAwait(false);
+        }
+
+        /// <summary>
+        /// Looks a video up by content id (if known) or by code. Tries javdatabase.com first, then the
+        /// DMM API when credentials are configured.
+        /// </summary>
+        private async Task<IReadOnlyList<Api.Video>> FindVideos(string? id, string? code, CancellationToken cancelToken)
+        {
+            // The "R18" id is normally a content id (ssni00643), but a jav code (SSNI-643) may have been typed in.
+            if (!string.IsNullOrEmpty(id) && id.Contains('-', StringComparison.Ordinal))
+            {
+                code = JavCode.Normalize(id) ?? code;
+                id = null;
+            }
+
+            var lookups = new List<(string Key, bool ById)>();
+            if (!string.IsNullOrEmpty(id))
+            {
+                lookups.Add((id, true));
+            }
+
+            if (code is not null)
+            {
+                lookups.Add((code, false));
+            }
+
+            foreach (var (key, byId) in lookups)
+            {
+                var found = await this.LookupJavDatabase(key, byId, cancelToken).ConfigureAwait(false);
+                if (found.Count > 0)
+                {
+                    return found;
+                }
+            }
+
+            var dmm = DmmClient.TryFromConfiguration();
+            if (dmm is null)
+            {
+                this.logger.LogInformation("[JellyfinJav] DMM fallback skipped (no credentials configured)");
+                return Array.Empty<Api.Video>();
+            }
+
+            foreach (var (key, byId) in lookups)
+            {
+                try
+                {
+                    this.logger.LogInformation("[JellyfinJav] DMM - Looking up {Key}", key);
+                    var found = byId
+                        ? ToList(await dmm.LoadVideo(key, cancelToken).ConfigureAwait(false))
+                        : await dmm.Search(key, cancelToken).ConfigureAwait(false);
+                    if (found.Count > 0)
+                    {
+                        this.logger.LogInformation("[JellyfinJav] DMM - Found {Code} ({Id})", found[0].Code, found[0].Id);
+                        return found;
+                    }
+
+                    this.logger.LogInformation("[JellyfinJav] DMM - No match for {Key}", key);
+                }
+                catch (Exception e) when (IsSourceFailure(e, cancelToken))
+                {
+                    this.logger.LogWarning("[JellyfinJav] DMM - {Message}", e.Message);
+                }
+            }
+
+            return Array.Empty<Api.Video>();
+        }
+
+        private async Task<IReadOnlyList<Api.Video>> LookupJavDatabase(string key, bool byId, CancellationToken cancelToken)
+        {
+            var watch = Stopwatch.StartNew();
+            try
+            {
+                this.logger.LogInformation("[JellyfinJav] javdatabase - Looking up {Kind} {Key}", byId ? "content id" : "code", key);
+                var found = byId
+                    ? ToList(await JavDatabaseClient.LoadVideo(key, cancelToken).ConfigureAwait(false))
+                    : await JavDatabaseClient.Search(key, cancelToken).ConfigureAwait(false);
+                if (found.Count > 0)
+                {
+                    this.logger.LogInformation("[JellyfinJav] javdatabase - Found {Code} ({Id}) in {Ms} ms", found[0].Code, found[0].Id, watch.ElapsedMilliseconds);
+                    return found;
+                }
+
+                this.logger.LogInformation("[JellyfinJav] javdatabase - No match for {Key} ({Ms} ms)", key, watch.ElapsedMilliseconds);
+            }
+            catch (OperationCanceledException) when (cancelToken.IsCancellationRequested)
+            {
+                this.logger.LogWarning("[JellyfinJav] javdatabase - Lookup of {Key} cancelled by Jellyfin after {Ms} ms", key, watch.ElapsedMilliseconds);
+                throw;
+            }
+            catch (Exception e)
+            {
+                this.logger.LogWarning(e, "[JellyfinJav] javdatabase - Lookup of {Key} failed after {Ms} ms: {Message}", key, watch.ElapsedMilliseconds, e.Message);
+            }
+
+            return Array.Empty<Api.Video>();
+        }
+
+        private static bool IsSourceFailure(Exception e, CancellationToken cancelToken)
+        {
+            // A timeout surfaces as TaskCanceledException; a real cancellation should still propagate.
+            return e is JavDatabaseException || e is DmmApiException || e is HttpRequestException
+                || (e is TaskCanceledException && !cancelToken.IsCancellationRequested);
+        }
+
+        private static IReadOnlyList<Api.Video> ToList(Api.Video? video)
+        {
+            return video.HasValue ? new[] { video.Value } : Array.Empty<Api.Video>();
+        }
+
+        private static RemoteSearchResult ToSearchResult(Api.Video video)
+        {
+            return new RemoteSearchResult
+            {
+                Name = video.Code + " " + video.Title,
+                ProviderIds = new Dictionary<string, string> { { "R18", video.Id } },
+                ImageUrl = video.BoxArt ?? video.Cover,
+                PremiereDate = video.ReleaseDate,
+                ProductionYear = video.ReleaseDate?.Year,
+                SearchProviderName = "R18",
+            };
         }
 
         private static string NormalizeActressName(string name)
@@ -154,7 +249,7 @@ namespace JellyfinJav.Providers.R18Provider
                 var person = new PersonInfo
                 {
                     Name = NormalizeActressName(actress),
-                    Type = PersonKind.Actor
+                    Type = PersonKind.Actor,
                 };
                 AddPerson(person, people);
             }
