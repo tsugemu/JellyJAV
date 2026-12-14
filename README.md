@@ -1,4 +1,9 @@
 # JellyJAV
+
+<img width="1200" height="400" alt="logo-horizontal-light-1200x400" src="https://github.com/user-attachments/assets/0d3a3996-17bd-438a-a5e2-f07d4d4804bb" />
+
+
+
 JAV metadata providers for Jellyfin. Matches videos by the code in their file name (e.g. `ABP-200`) and fills in title, release date, studio, genres, actresses and cover.
 
 # Metadata Providers
