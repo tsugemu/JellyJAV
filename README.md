@@ -89,6 +89,7 @@ Every lookup is logged in Jellyfin's log with the `[JellyJAV]` prefix: the code 
 
 - **"No jav code found"**: the file name has no recognizable code. Rename it (see [File Names](#file-names)) or use **Identify**.
 - **Cover isn't cropped**: Jellyfin is probably using a local image instead (a `poster.jpg`/`folder.jpg` next to the video, or one embedded in the file). Remove it, or use **Refresh metadata** with **Replace existing images**.
+- **Cover shows "Now Printing" or "No Image"**: older versions could save DMM's placeholder as the cover. Use **Refresh metadata** with **Replace existing images** to fix it. If DMM has no real cover, none is saved.
 - **Plugin doesn't load or shows an old version**: check that only one `JellyJAV_*` folder exists in `plugins/`, then restart Jellyfin.
 
 # Development
@@ -112,7 +113,7 @@ docker run --rm -v "$PWD":/src -w /src mcr.microsoft.com/dotnet/sdk:8.0 dotnet b
 ```bash
 cd Tests && dotnet test
 ```
-Tests that hit live sites are skipped by default. Set `JELLYJAV_LIVE=1` to run the javdatabase.com ones, and `DMM_API_ID` / `DMM_AFFILIATE_ID` to run the DMM one.
+Tests that hit live sites are skipped by default. Set `JELLYJAV_LIVE=1` to run the javdatabase.com and DMM cover ones, and `DMM_API_ID` / `DMM_AFFILIATE_ID` to run the DMM one.
 
 ### Packaging
 ```bash

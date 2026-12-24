@@ -7,3 +7,6 @@ obj/
 videos/
 release/
 .vs/
+
+.DS_Store
+branding/
