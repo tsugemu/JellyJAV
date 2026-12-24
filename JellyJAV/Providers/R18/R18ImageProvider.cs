@@ -17,6 +17,8 @@ namespace JellyJAV.Providers.R18Provider
     /// <summary>The provider for R18 video covers.</summary>
     public class R18ImageProvider : IRemoteImageProvider, IHasOrder
     {
+        private const string FullImageMarker = "#full";
+
         private static readonly HttpClient HttpClient = CreateHttpClient();
         private readonly ILogger<R18ImageProvider> logger;
 
@@ -68,6 +70,12 @@ namespace JellyJAV.Providers.R18Provider
                     Type = ImageType.Primary,
                     Url = primaryImage,
                 },
+                new RemoteImageInfo
+                {
+                    ProviderName = this.Name,
+                    Type = ImageType.Thumb,
+                    Url = primaryImage + FullImageMarker,
+                },
             };
         }
 
@@ -78,7 +86,7 @@ namespace JellyJAV.Providers.R18Provider
         }
 
         /// <summary>Downloads an image and, if it's a full DVD jacket, crops it to the front cover.</summary>
-        /// <param name="url">The image url.</param>
+        /// <param name="url">The image url. Ending it in "#full" skips the cropping.</param>
         /// <param name="logger">The logger.</param>
         /// <param name="cancelToken">The cancellation token.</param>
         /// <returns>The http response, with the cropped image as content when cropping applied.</returns>
@@ -95,6 +103,11 @@ namespace JellyJAV.Providers.R18Provider
             {
                 logger.LogWarning("[JellyJAV] Cover {Url} is a DMM placeholder, ignoring it", url);
                 httpResponse.StatusCode = HttpStatusCode.NotFound;
+                return httpResponse;
+            }
+
+            if (url.EndsWith(FullImageMarker, StringComparison.Ordinal))
+            {
                 return httpResponse;
             }
 
@@ -139,7 +152,7 @@ namespace JellyJAV.Providers.R18Provider
         /// <inheritdoc />
         public IEnumerable<ImageType> GetSupportedImages(BaseItem item)
         {
-            return new[] { ImageType.Primary };
+            return new[] { ImageType.Primary, ImageType.Thumb };
         }
 
         /// <inheritdoc />
