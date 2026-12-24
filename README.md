@@ -95,7 +95,7 @@ Every lookup is logged in Jellyfin's log with the `[JellyJAV]` prefix: the code 
 - **Cover isn't cropped**: Jellyfin is probably using a local image instead (a `poster.jpg`/`folder.jpg` next to the video, or one embedded in the file). Remove it, or use **Refresh metadata** with **Replace existing images**.
 - **Cover shows "Now Printing" or "No Image"**: older versions could save DMM's placeholder as the cover. Use **Refresh metadata** with **Replace existing images** to fix it. If DMM has no real cover, none is saved.
 - **Videos added with an older version have no Thumb, Backdrop, Logo or actress photos**: use **Refresh metadata** with **Search for missing metadata**, and check that **Thumb**, **Backdrop** and **Logo** are enabled in the library's image settings.
-- **An actress still has a broken photo**: older versions could save a wrong Asianscreens address. Open the actress and use **Refresh metadata** with **Replace existing images**.
+- **An actress still has no photo**: older versions could save an address that never loads (Asianscreens or Warashi). Use **Refresh metadata** with **Search for missing metadata** on one of the actress's videos, or on the whole library, to replace it.
 - **Plugin doesn't load or shows an old version**: check that only one `JellyJAV_*` folder exists in `plugins/`, then restart Jellyfin.
 
 # Development
