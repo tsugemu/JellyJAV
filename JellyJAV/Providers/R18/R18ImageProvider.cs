@@ -94,8 +94,6 @@ namespace JellyJAV.Providers.R18Provider
             if (IsPlaceholder(httpResponse.RequestMessage?.RequestUri))
             {
                 logger.LogWarning("[JellyJAV] Cover {Url} is a DMM placeholder, ignoring it", url);
-
-                // Jellyfin moves on to the next image on a 404.
                 httpResponse.StatusCode = HttpStatusCode.NotFound;
                 return httpResponse;
             }
@@ -129,10 +127,7 @@ namespace JellyJAV.Providers.R18Provider
             return httpResponse;
         }
 
-        /// <summary>
-        /// Checks if a url is DMM's "now printing" / "no image" picture. DMM redirects missing covers
-        /// there with HTTP 200, so the status code alone doesn't tell them apart.
-        /// </summary>
+        /// <summary>Checks if a url is DMM's "now printing" or "no image" picture.</summary>
         /// <param name="finalUrl">The url after following redirects.</param>
         /// <returns>True if the url is a placeholder.</returns>
         public static bool IsPlaceholder(Uri? finalUrl)
@@ -179,7 +174,6 @@ namespace JellyJAV.Providers.R18Provider
                 }
                 catch (Exception)
                 {
-                    // Network error or timeout: try the next URL
                 }
             }
 

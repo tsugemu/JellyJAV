@@ -26,7 +26,6 @@ namespace Tests
             Assert.That(R18ImageProvider.IsPlaceholder(url is null ? null : new Uri(url)), Is.EqualTo(expected));
         }
 
-        // Live test against DMM's image hosts. Set JELLYJAV_LIVE=1 to run it.
         [Test]
         public async Task TestLiveCovers()
         {
@@ -45,7 +44,6 @@ namespace Tests
             var missing = await provider.GetImages(MakeMovie("zzzz99999"), CancellationToken.None);
             Assert.That(missing, Is.Empty);
 
-            // DMM redirects this one to a placeholder with HTTP 200.
             using var placeholder = await provider.GetImageResponse(
                 "https://pics.dmm.co.jp/digital/video/zzzz99999/zzzz99999pl.jpg",
                 CancellationToken.None);
