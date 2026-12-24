@@ -1,6 +1,8 @@
 namespace Tests
 {
     using System;
+    using System.Collections.Generic;
+    using System.Net.Http;
     using System.Threading.Tasks;
     using JellyJAV.Api;
     using NUnit.Framework;
@@ -19,6 +21,8 @@ namespace Tests
             <a href=""#"" data-image-src=""https://pics.dmm.co.jp/digital/video/ssis00001/ssis00001jp-2.jpg""></a>
             <a href=""#"" data-image-src=""https://pics.dmm.co.jp/digital/video/ssis00001/ssis00001jp-2.jpg""></a>
             <a href=""#"" data-image-src=""""></a>
+            <div class=""idol-thumb""><a href=""#""><img src=""https://www.javdatabase.com/idolimages/thumb/sayaka-otoshiro.webp""width=""160"" alt=""Sayaka Otoshiro""></a></div>
+            <div class=""idol-thumb""><a href=""#""><img src="""" alt=""Tsukasa Aoi""></a></div>
             <p class=""mb-1""><b>Title: </b>Some Title. Tsukasa Aoi Sayaka Otoshiro</p>
             <p class=""mb-1""><b>JAV Series: </b></p>
             <p class=""mb-1""><b>DVD ID: </b>SSIS-001</p>
@@ -46,6 +50,10 @@ namespace Tests
                 Assert.That(video.Value.Cover, Is.EqualTo("https://pics.dmm.co.jp/digital/video/ssis00001/ssis00001pl.jpg"));
                 Assert.That(video.Value.BoxArt, Does.EndWith("ssis00001ps.webp"));
                 Assert.That(video.Value.ReleaseDate, Is.EqualTo(new DateTime(2021, 2, 18)));
+                Assert.That(video.Value.ActressImages, Is.EqualTo(new Dictionary<string, string>
+                {
+                    { "Sayaka Otoshiro", "https://www.javdatabase.com/idolimages/full/sayaka-otoshiro.webp" },
+                }));
                 Assert.That(video.Value.Samples, Is.EqualTo(new[]
                 {
                     "https://pics.dmm.co.jp/digital/video/ssis00001/ssis00001jp-1.jpg",
@@ -75,6 +83,14 @@ namespace Tests
             Assert.That(byCode.Value.Actresses, Is.Not.Empty);
             Assert.That(byCode.Value.Genres, Is.Not.Empty);
             TestContext.Out.WriteLine(byCode.Value.ToString());
+
+            Assert.That(byCode.Value.ActressImages.Keys, Is.EquivalentTo(byCode.Value.Actresses));
+            using var http = new HttpClient();
+            foreach (var url in byCode.Value.ActressImages.Values)
+            {
+                using var photo = await http.GetAsync(url);
+                Assert.That(photo.Content.Headers.ContentType?.MediaType, Does.StartWith("image/"), url);
+            }
 
             var byId = await JavDatabaseClient.LoadVideo("ssni00643");
             Assert.That(byId.HasValue, Is.True);
