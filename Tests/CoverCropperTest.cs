@@ -57,7 +57,7 @@ namespace Tests
             Assert.That(cropped, Is.Null);
         }
 
-        private static byte[] MakeImage(int width, int height, System.Action<SKCanvas> draw)
+        internal static byte[] MakeImage(int width, int height, System.Action<SKCanvas> draw)
         {
             using var bitmap = new SKBitmap(width, height);
             using (var canvas = new SKCanvas(bitmap))
