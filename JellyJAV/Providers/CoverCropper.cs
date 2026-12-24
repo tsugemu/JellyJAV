@@ -78,6 +78,12 @@ namespace JellyJAV.Providers
             }
         }
 
+        internal static Assembly LoadSkiaAssembly()
+        {
+            return AppDomain.CurrentDomain.GetAssemblies().FirstOrDefault(a => a.GetName().Name == "SkiaSharp")
+                ?? Assembly.Load("SkiaSharp");
+        }
+
         private sealed class Skia
         {
             public static string? Error { get; private set; }
@@ -102,8 +108,7 @@ namespace JellyJAV.Providers
             {
                 try
                 {
-                    var assembly = AppDomain.CurrentDomain.GetAssemblies().FirstOrDefault(a => a.GetName().Name == "SkiaSharp")
-                        ?? Assembly.Load("SkiaSharp");
+                    var assembly = LoadSkiaAssembly();
 
                     var image = assembly.GetType("SkiaSharp.SKImage", true)!;
                     var rectI = assembly.GetType("SkiaSharp.SKRectI", true)!;
