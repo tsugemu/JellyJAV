@@ -7,6 +7,7 @@ namespace JellyJAV.Providers.R18Provider
     using MediaBrowser.Model.Providers;
     using System;
     using System.Collections.Generic;
+    using System.Net;
     using System.Net.Http;
     using System.Net.Http.Headers;
     using System.Threading;
@@ -53,13 +54,7 @@ namespace JellyJAV.Providers.R18Provider
 
             if (string.IsNullOrEmpty(primaryImage))
             {
-                // If no valid image URL is found, return the fallback URL
-                primaryImage = $"https://awsimgsrc.dmm.com/dig/digital/video/{id}/{id}pl.jpg";
-            }
-
-            if (string.IsNullOrEmpty(primaryImage))
-            {
-                // If the primary image URL is empty, return an empty collection
+                this.logger.LogInformation("[JellyJAV] No cover found for {Id}", id);
                 return Array.Empty<RemoteImageInfo>();
             }
 
@@ -96,6 +91,15 @@ namespace JellyJAV.Providers.R18Provider
                 return httpResponse;
             }
 
+            if (IsPlaceholder(httpResponse.RequestMessage?.RequestUri))
+            {
+                logger.LogWarning("[JellyJAV] Cover {Url} is a DMM placeholder, ignoring it", url);
+
+                // Jellyfin moves on to the next image on a 404.
+                httpResponse.StatusCode = HttpStatusCode.NotFound;
+                return httpResponse;
+            }
+
             var original = await httpResponse.Content.ReadAsByteArrayAsync(cancelToken).ConfigureAwait(false);
             var contentType = httpResponse.Content.Headers.ContentType;
 
@@ -125,6 +129,18 @@ namespace JellyJAV.Providers.R18Provider
             return httpResponse;
         }
 
+        /// <summary>
+        /// Checks if a url is DMM's "now printing" / "no image" picture. DMM redirects missing covers
+        /// there with HTTP 200, so the status code alone doesn't tell them apart.
+        /// </summary>
+        /// <param name="finalUrl">The url after following redirects.</param>
+        /// <returns>True if the url is a placeholder.</returns>
+        public static bool IsPlaceholder(Uri? finalUrl)
+        {
+            var path = finalUrl?.AbsolutePath ?? string.Empty;
+            return path.Contains("/now_printing", StringComparison.Ordinal) || path.Contains("/noimage/", StringComparison.Ordinal);
+        }
+
         /// <inheritdoc />
         public IEnumerable<ImageType> GetSupportedImages(BaseItem item)
         {
@@ -147,28 +163,23 @@ namespace JellyJAV.Providers.R18Provider
             {
                 try
                 {
-                    using (var client = new HttpClient())
-                    using (var response = await client.GetAsync(imageUrl, cancellationToken))
+                    using (var response = await HttpClient.GetAsync(imageUrl, HttpCompletionOption.ResponseHeadersRead, cancellationToken).ConfigureAwait(false))
                     {
-                        if (response.IsSuccessStatusCode)
+                        if (response.IsSuccessStatusCode && !IsPlaceholder(response.RequestMessage?.RequestUri))
                         {
                             // If the response is successful, return the URL
                             return imageUrl;
                         }
                     }
                 }
-                catch (HttpRequestException)
-                {
-                    // Ignore HttpRequestException and try the next URL
-                }
-                catch (OperationCanceledException)
+                catch (OperationCanceledException) when (cancellationToken.IsCancellationRequested)
                 {
                     // If the operation is canceled, propagate the cancellation
                     throw;
                 }
                 catch (Exception)
                 {
-                    // Ignore other exceptions and try the next URL
+                    // Network error or timeout: try the next URL
                 }
             }
 
