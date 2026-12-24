@@ -234,7 +234,7 @@ namespace JellyJAV.Providers.R18Provider
             return name;
         }
 
-        private List<PersonInfo> AddActressesToPeople(Api.Video video)
+        public List<PersonInfo> AddActressesToPeople(Api.Video video)
         {
             var people = new List<PersonInfo>();
 
@@ -250,6 +250,7 @@ namespace JellyJAV.Providers.R18Provider
                 {
                     Name = NormalizeActressName(actress),
                     Type = PersonKind.Actor,
+                    ImageUrl = video.ActressImages.GetValueOrDefault(actress),
                 };
                 AddPerson(person, people);
             }

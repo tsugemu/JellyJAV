@@ -129,17 +129,17 @@ namespace JellyJAV.Api
             return cell;
         }
 
-        private static string? GetCover(IDocument doc)
+        public static string? GetCover(IParentNode doc)
         {
             var path = doc.QuerySelector("img[src*=\"/products/400000/portraits/\"]")?
                           .GetAttribute("src");
 
-            if (path == "/products/400000/portraits/no_picture_available.gif")
+            if (path is null || path.EndsWith("/no_picture_available.gif", StringComparison.Ordinal))
             {
                 return null;
             }
 
-            return $"https://www.asianscreens.com{path}";
+            return new Uri(new Uri("https://www.asianscreens.com"), path).ToString();
         }
 
         private static Uri GenerateCoverUrl(string id)
@@ -190,7 +190,7 @@ namespace JellyJAV.Api
             foreach (var row in actressRows)
             {
                 var name = row.QuerySelector("td:nth-child(1)")?.TextContent;
-                var id = row.QuerySelector("a")?.GetAttribute("href")?.TrimStart('/').Replace(".asp", string.Empty);
+                var id = row.QuerySelector("a")?.GetAttribute("href")?.TrimStart('.', '/').Replace(".asp", string.Empty);
                 if (name is null || id is null)
                 {
                     continue;
