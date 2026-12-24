@@ -28,6 +28,39 @@ namespace Tests
             Assert.That(R18ImageProvider.IsPlaceholder(url is null ? null : new Uri(url)), Is.EqualTo(expected));
         }
 
+        [Test]
+        public void TestSamplesAreBackdrops()
+        {
+            var images = R18ImageProvider.CreateImages("https://a/pl.jpg", new[] { "https://a/1.jpg", "https://a/2.jpg" });
+
+            Assert.Multiple(() =>
+            {
+                Assert.That(images.Select(i => (i.Type, i.Url)), Is.EqualTo(new[]
+                {
+                    (ImageType.Primary, "https://a/pl.jpg"),
+                    (ImageType.Thumb, "https://a/pl.jpg#full"),
+                    (ImageType.Backdrop, "https://a/1.jpg#full"),
+                    (ImageType.Backdrop, "https://a/2.jpg#full"),
+                }));
+                Assert.That(images.Select(i => i.Width), Is.All.Null, "Jellyfin drops backdrops declared narrower than 1280px");
+            });
+        }
+
+        [Test]
+        public void TestJacketIsBackdropWithoutSamples()
+        {
+            var images = R18ImageProvider.CreateImages("https://a/pl.jpg", Array.Empty<string>());
+
+            Assert.That(images.Single(i => i.Type == ImageType.Backdrop).Url, Is.EqualTo("https://a/pl.jpg#full"));
+        }
+
+        [Test]
+        public void TestImagesWithoutCover()
+        {
+            Assert.That(R18ImageProvider.CreateImages(null, Array.Empty<string>()), Is.Empty);
+            Assert.That(R18ImageProvider.CreateImages(null, new[] { "https://a/1.jpg" }).Single().Type, Is.EqualTo(ImageType.Backdrop));
+        }
+
         [TestCase("", 379)]
         [TestCase("#full", 800)]
         public async Task TestCropsUnlessFull(string marker, int expectedWidth)
@@ -67,11 +100,22 @@ namespace Tests
             var provider = new R18ImageProvider(NullLogger<R18ImageProvider>.Instance);
 
             var found = (await provider.GetImages(MakeMovie("118abp00200"), CancellationToken.None)).ToList();
-            Assert.That(found.Select(i => i.Type), Is.EqualTo(new[] { ImageType.Primary, ImageType.Thumb }));
+            Assert.That(found.Select(i => i.Type).Distinct(), Is.EqualTo(new[] { ImageType.Primary, ImageType.Thumb, ImageType.Backdrop }));
+            Assert.That(found.Count(i => i.Type == ImageType.Backdrop), Is.GreaterThan(1));
             using var cover = await provider.GetImageResponse(found[0].Url, CancellationToken.None);
             Assert.That(cover.StatusCode, Is.EqualTo(HttpStatusCode.OK));
             using var thumb = await provider.GetImageResponse(found[1].Url, CancellationToken.None);
             Assert.That(thumb.StatusCode, Is.EqualTo(HttpStatusCode.OK));
+
+            foreach (var id in new[] { "118abp00200", "ssni00643" })
+            {
+                var images = await provider.GetImages(MakeMovie(id), CancellationToken.None);
+                using var backdrop = await provider.GetImageResponse(images.First(i => i.Type == ImageType.Backdrop).Url, CancellationToken.None);
+                Assert.That(backdrop.StatusCode, Is.EqualTo(HttpStatusCode.OK), id);
+                using var backdropImage = SKBitmap.Decode(await backdrop.Content.ReadAsByteArrayAsync());
+                Assert.That(backdropImage.Width, Is.GreaterThan(backdropImage.Height), id);
+                TestContext.Out.WriteLine($"{id} backdrop {backdropImage.Width}x{backdropImage.Height}");
+            }
 
             using var coverImage = SKBitmap.Decode(await cover.Content.ReadAsByteArrayAsync());
             using var thumbImage = SKBitmap.Decode(await thumb.Content.ReadAsByteArrayAsync());

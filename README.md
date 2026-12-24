@@ -4,20 +4,21 @@
 
 
 
-JAV metadata providers for Jellyfin. Matches videos by the code in their file name (e.g. `ABP-200`) and fills in title, release date, studio, genres, actresses, cover and thumb.
+JAV metadata providers for Jellyfin. Matches videos by the code in their file name (e.g. `ABP-200`) and fills in title, release date, studio, genres, actresses, cover, thumb and backdrop.
 
 # Metadata Providers
 In Jellyfin's library settings, the providers appear under these names:
 
 | Name in Jellyfin | Used for | Source | Language |
 |---|---|---|---|
-| **R18** | Videos: metadata, cover and thumb | [javdatabase.com](https://www.javdatabase.com), then the DMM/FANZA API as an optional fallback | English (javdatabase), Japanese (DMM) |
+| **R18** | Videos: metadata, cover, thumb and backdrop | [javdatabase.com](https://www.javdatabase.com), then the DMM/FANZA API as an optional fallback | English (javdatabase), Japanese (DMM) |
 | **Asianscreens** | Actresses: birthdate, birthplace, photo | [asianscreens.com](https://www.asianscreens.com) | English |
 | **Warashi** | Actresses: birthdate, birthplace, photo | [warashi-asian-pornstars.fr](http://warashi-asian-pornstars.fr) | English |
 
 - The video provider is still called **R18**, so videos matched by older versions keep their ID and refresh normally. That ID is the DMM content id (e.g. `ssni00643`).
 - Videos are looked up on javdatabase.com first. That needs no account. DMM is tried only if javdatabase.com has no match or can't be reached, and only when API credentials are set (see [DMM API fallback](#optional-dmm-api-fallback)).
 - Covers are downloaded from DMM. Wide jacket scans (back + front) are cropped to the front cover with the SkiaSharp library bundled with Jellyfin, so cropping works on Linux, Docker and Windows. The full, uncropped jacket is used as the **Thumb** image.
+- **Backdrops** are the video's sample screenshots listed on javdatabase.com, which may be explicit. If there are none, the full jacket is used. Jellyfin saves one backdrop by default; raise the limit in the library's image settings to get more.
 
 # Installation
 Requires **Jellyfin 10.10.7 or newer**.
@@ -90,7 +91,7 @@ Every lookup is logged in Jellyfin's log with the `[JellyJAV]` prefix: the code 
 - **"No jav code found"**: the file name has no recognizable code. Rename it (see [File Names](#file-names)) or use **Identify**.
 - **Cover isn't cropped**: Jellyfin is probably using a local image instead (a `poster.jpg`/`folder.jpg` next to the video, or one embedded in the file). Remove it, or use **Refresh metadata** with **Replace existing images**.
 - **Cover shows "Now Printing" or "No Image"**: older versions could save DMM's placeholder as the cover. Use **Refresh metadata** with **Replace existing images** to fix it. If DMM has no real cover, none is saved.
-- **Videos added with an older version have no Thumb**: use **Refresh metadata** with **Search for missing metadata**, and check that **Thumb** is enabled in the library's image settings.
+- **Videos added with an older version have no Thumb or Backdrop**: use **Refresh metadata** with **Search for missing metadata**, and check that **Thumb** and **Backdrop** are enabled in the library's image settings.
 - **Plugin doesn't load or shows an old version**: check that only one `JellyJAV_*` folder exists in `plugins/`, then restart Jellyfin.
 
 # Development

@@ -156,6 +156,7 @@ namespace JellyJAV.Api
             var cover = doc.QuerySelector("meta[property='og:image']")?.GetAttribute("content")
                 ?? doc.QuerySelector("#poster-container img")?.GetAttribute("src");
             var boxArt = doc.QuerySelector("#thumbnailContainer img")?.GetAttribute("src");
+            var samples = doc.QuerySelectorAll("[data-image-src^='http']").Select(e => e.GetAttribute("data-image-src")!).Distinct().ToList();
 
             return new Video(
                 id: string.IsNullOrEmpty(contentId) ? JavCode.GuessContentId(dvdId) : contentId,
@@ -166,7 +167,8 @@ namespace JellyJAV.Api
                 studio: studio,
                 boxArt: boxArt,
                 cover: cover,
-                releaseDate: releaseDate);
+                releaseDate: releaseDate,
+                samples: samples);
         }
 
         // Titles end with the actresses' names, ex: "... Away For 3 Days. Tsukasa Aoi Sayaka Otoshiro".

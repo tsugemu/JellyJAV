@@ -7,11 +7,13 @@ namespace JellyJAV.Providers.R18Provider
     using MediaBrowser.Model.Providers;
     using System;
     using System.Collections.Generic;
+    using System.Linq;
     using System.Net;
     using System.Net.Http;
     using System.Net.Http.Headers;
     using System.Threading;
     using System.Threading.Tasks;
+    using JellyJAV.Api;
     using Microsoft.Extensions.Logging;
 
     /// <summary>The provider for R18 video covers.</summary>
@@ -57,26 +59,44 @@ namespace JellyJAV.Providers.R18Provider
             if (string.IsNullOrEmpty(primaryImage))
             {
                 this.logger.LogInformation("[JellyJAV] No cover found for {Id}", id);
-                return Array.Empty<RemoteImageInfo>();
+            }
+            else
+            {
+                this.logger.LogInformation("[JellyJAV] Offering cover {Url} for {Id}", primaryImage, id);
             }
 
-            this.logger.LogInformation("[JellyJAV] Offering cover {Url} for {Id}", primaryImage, id);
+            var samples = await this.GetSamples(id, cancelToken).ConfigureAwait(false);
+            this.logger.LogInformation("[JellyJAV] Found {Count} sample images for {Id}", samples.Count, id);
 
-            return new[]
+            return CreateImages(primaryImage, samples);
+        }
+
+        /// <summary>Lists the images to offer: cover, thumb and backdrops.</summary>
+        /// <param name="cover">The full jacket's url, or null if there is none.</param>
+        /// <param name="samples">The sample screenshots' urls. Without any, the full jacket is the backdrop.</param>
+        /// <returns>The images.</returns>
+        public static IReadOnlyList<RemoteImageInfo> CreateImages(string? cover, IReadOnlyCollection<string> samples)
+        {
+            var images = new List<RemoteImageInfo>();
+            void Add(ImageType type, string url) => images.Add(new RemoteImageInfo { ProviderName = "R18", Type = type, Url = url });
+
+            if (cover is not null)
             {
-                new RemoteImageInfo
-                {
-                    ProviderName = this.Name,
-                    Type = ImageType.Primary,
-                    Url = primaryImage,
-                },
-                new RemoteImageInfo
-                {
-                    ProviderName = this.Name,
-                    Type = ImageType.Thumb,
-                    Url = primaryImage + FullImageMarker,
-                },
-            };
+                Add(ImageType.Primary, cover);
+                Add(ImageType.Thumb, cover + FullImageMarker);
+            }
+
+            foreach (var sample in samples)
+            {
+                Add(ImageType.Backdrop, sample + FullImageMarker);
+            }
+
+            if (cover is not null && samples.Count == 0)
+            {
+                Add(ImageType.Backdrop, cover + FullImageMarker);
+            }
+
+            return images;
         }
 
         /// <inheritdoc />
@@ -152,7 +172,7 @@ namespace JellyJAV.Providers.R18Provider
         /// <inheritdoc />
         public IEnumerable<ImageType> GetSupportedImages(BaseItem item)
         {
-            return new[] { ImageType.Primary, ImageType.Thumb };
+            return new[] { ImageType.Primary, ImageType.Thumb, ImageType.Backdrop };
         }
 
         /// <inheritdoc />
@@ -163,6 +183,20 @@ namespace JellyJAV.Providers.R18Provider
             var client = new HttpClient { Timeout = TimeSpan.FromSeconds(30) };
             client.DefaultRequestHeaders.UserAgent.ParseAdd("Mozilla/5.0");
             return client;
+        }
+
+        private async Task<IReadOnlyCollection<string>> GetSamples(string id, CancellationToken cancelToken)
+        {
+            try
+            {
+                var video = await JavDatabaseClient.LoadVideo(id, cancelToken).ConfigureAwait(false);
+                return video.HasValue ? video.Value.Samples.ToList() : Array.Empty<string>();
+            }
+            catch (Exception e) when (!cancelToken.IsCancellationRequested)
+            {
+                this.logger.LogWarning("[JellyJAV] Couldn't load sample images for {Id}: {Message}", id, e.Message);
+                return Array.Empty<string>();
+            }
         }
 
         private async Task<string?> GetValidImageUrl(IEnumerable<string> imageFormats, CancellationToken cancellationToken)

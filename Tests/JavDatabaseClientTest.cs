@@ -15,6 +15,10 @@ namespace Tests
             <h1>SSIS-001 - Some Title. Tsukasa Aoi Sayaka Otoshiro</h1>
             <div id=""poster-container""><img src=""https://www.javdatabase.com/covers/full/ss/ssis00001pl.webp""></div>
             <div id=""thumbnailContainer""><img src=""https://www.javdatabase.com/covers/thumb/ss/ssis00001ps.webp""></div>
+            <a href=""#"" data-image-src=""https://pics.dmm.co.jp/digital/video/ssis00001/ssis00001jp-1.jpg""></a>
+            <a href=""#"" data-image-src=""https://pics.dmm.co.jp/digital/video/ssis00001/ssis00001jp-2.jpg""></a>
+            <a href=""#"" data-image-src=""https://pics.dmm.co.jp/digital/video/ssis00001/ssis00001jp-2.jpg""></a>
+            <a href=""#"" data-image-src=""""></a>
             <p class=""mb-1""><b>Title: </b>Some Title. Tsukasa Aoi Sayaka Otoshiro</p>
             <p class=""mb-1""><b>JAV Series: </b></p>
             <p class=""mb-1""><b>DVD ID: </b>SSIS-001</p>
@@ -42,6 +46,11 @@ namespace Tests
                 Assert.That(video.Value.Cover, Is.EqualTo("https://pics.dmm.co.jp/digital/video/ssis00001/ssis00001pl.jpg"));
                 Assert.That(video.Value.BoxArt, Does.EndWith("ssis00001ps.webp"));
                 Assert.That(video.Value.ReleaseDate, Is.EqualTo(new DateTime(2021, 2, 18)));
+                Assert.That(video.Value.Samples, Is.EqualTo(new[]
+                {
+                    "https://pics.dmm.co.jp/digital/video/ssis00001/ssis00001jp-1.jpg",
+                    "https://pics.dmm.co.jp/digital/video/ssis00001/ssis00001jp-2.jpg",
+                }));
             });
         }
 

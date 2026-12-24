@@ -34,6 +34,9 @@ namespace JellyJAV.Api
         /// <summary>The date which the video was released.</summary>
         public readonly DateTime? ReleaseDate;
 
+        /// <summary>Absolute urls to the video's sample screenshots.</summary>
+        public readonly IEnumerable<string> Samples;
+
         /// <summary>Initializes a new instance of the <see cref="Video" /> struct.</summary>
         /// <param name="id">The website-specific identifier.</param>
         /// <param name="code">The jav code. Ex: ABP-001.</param>
@@ -44,6 +47,7 @@ namespace JellyJAV.Api
         /// <param name="boxArt">An absolute url to the boxart.</param>
         /// <param name="cover">An absolute url to the cover image.</param>
         /// <param name="releaseDate">The date which the video was released.</param>
+        /// <param name="samples">Absolute urls to the video's sample screenshots.</param>
         public Video(
             string id,
             string code,
@@ -53,7 +57,8 @@ namespace JellyJAV.Api
             string? studio,
             string? boxArt,
             string? cover,
-            DateTime? releaseDate)
+            DateTime? releaseDate,
+            IEnumerable<string>? samples = null)
         {
             this.Id = id;
             this.Code = code;
@@ -64,6 +69,7 @@ namespace JellyJAV.Api
             this.BoxArt = boxArt;
             this.Cover = cover;
             this.ReleaseDate = releaseDate;
+            this.Samples = samples ?? Array.Empty<string>();
         }
 
         /// <summary>Checks if two Video objects are equal.</summary>
@@ -79,7 +85,8 @@ namespace JellyJAV.Api
                    v1.Studio == v2.Studio &&
                    v1.BoxArt == v2.BoxArt &&
                    v1.Cover == v2.Cover &&
-                   v1.ReleaseDate == v2.ReleaseDate;
+                   v1.ReleaseDate == v2.ReleaseDate &&
+                   v1.Samples.SequenceEqual(v2.Samples);
         }
 
         /// <summary>Checks if two Video objects are not equal.</summary>
@@ -102,7 +109,8 @@ namespace JellyJAV.Api
                    $"Studio: {this.Studio}\n" +
                    $"BoxArt: {this.BoxArt}\n" +
                    $"Cover: {this.Cover}\n" +
-                   $"ReleaseDate: {this.ReleaseDate}\n";
+                   $"ReleaseDate: {this.ReleaseDate}\n" +
+                   $"Samples: {string.Join(", ", this.Samples)}\n";
         }
 
         /// <inheritdoc />
