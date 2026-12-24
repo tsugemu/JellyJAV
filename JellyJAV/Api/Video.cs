@@ -34,7 +34,6 @@ namespace JellyJAV.Api
         /// <summary>The date which the video was released.</summary>
         public readonly DateTime? ReleaseDate;
 
-        /// <summary>Absolute urls to the video's sample screenshots.</summary>
         public readonly IEnumerable<string> Samples;
 
         /// <summary>Initializes a new instance of the <see cref="Video" /> struct.</summary>
@@ -47,7 +46,6 @@ namespace JellyJAV.Api
         /// <param name="boxArt">An absolute url to the boxart.</param>
         /// <param name="cover">An absolute url to the cover image.</param>
         /// <param name="releaseDate">The date which the video was released.</param>
-        /// <param name="samples">Absolute urls to the video's sample screenshots.</param>
         public Video(
             string id,
             string code,

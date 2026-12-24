@@ -71,10 +71,6 @@ namespace JellyJAV.Providers.R18Provider
             return CreateImages(primaryImage, samples);
         }
 
-        /// <summary>Lists the images to offer: cover, thumb and backdrops.</summary>
-        /// <param name="cover">The full jacket's url, or null if there is none.</param>
-        /// <param name="samples">The sample screenshots' urls. Without any, the full jacket is the backdrop.</param>
-        /// <returns>The images.</returns>
         public static IReadOnlyList<RemoteImageInfo> CreateImages(string? cover, IReadOnlyCollection<string> samples)
         {
             var images = new List<RemoteImageInfo>();
