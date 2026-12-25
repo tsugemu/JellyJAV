@@ -29,7 +29,7 @@ namespace Tests
         }
 
         [Test]
-        public void TestSamplesAreBackdrops()
+        public void TestSamplesAreThumbsAndBackdrops()
         {
             var images = R18ImageProvider.CreateImages("https://a/pl.jpg", new[] { "https://a/1.jpg", "https://a/2.jpg" });
 
@@ -38,7 +38,8 @@ namespace Tests
                 Assert.That(images.Select(i => (i.Type, i.Url)), Is.EqualTo(new[]
                 {
                     (ImageType.Primary, "https://a/pl.jpg"),
-                    (ImageType.Thumb, "https://a/pl.jpg#full"),
+                    (ImageType.Thumb, "https://a/2.jpg#full"),
+                    (ImageType.Thumb, "https://a/1.jpg#full"),
                     (ImageType.Backdrop, "https://a/1.jpg#full"),
                     (ImageType.Backdrop, "https://a/2.jpg#full"),
                 }));
@@ -47,18 +48,23 @@ namespace Tests
         }
 
         [Test]
-        public void TestJacketIsBackdropWithoutSamples()
+        public void TestJacketIsThumbAndBackdropWithoutSamples()
         {
             var images = R18ImageProvider.CreateImages("https://a/pl.jpg", Array.Empty<string>());
 
-            Assert.That(images.Single(i => i.Type == ImageType.Backdrop).Url, Is.EqualTo("https://a/pl.jpg#full"));
+            Assert.That(images.Select(i => (i.Type, i.Url)), Is.EqualTo(new[]
+            {
+                (ImageType.Primary, "https://a/pl.jpg"),
+                (ImageType.Thumb, "https://a/pl.jpg#full"),
+                (ImageType.Backdrop, "https://a/pl.jpg#full"),
+            }));
         }
 
         [Test]
         public void TestImagesWithoutCover()
         {
             Assert.That(R18ImageProvider.CreateImages(null, Array.Empty<string>()), Is.Empty);
-            Assert.That(R18ImageProvider.CreateImages(null, new[] { "https://a/1.jpg" }).Single().Type, Is.EqualTo(ImageType.Backdrop));
+            Assert.That(R18ImageProvider.CreateImages(null, new[] { "https://a/1.jpg" }).Select(i => i.Type), Is.EqualTo(new[] { ImageType.Thumb, ImageType.Backdrop }));
         }
 
         [TestCase("", 379)]

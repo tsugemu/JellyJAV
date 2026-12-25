@@ -63,6 +63,9 @@ namespace JellyJAV.Providers.R18Provider
                 return new MetadataResult<Movie>();
             }
 
+            var people = this.AddActressesToPeople(video.Value);
+            await this.ReplaceStuckPhotos(people, cancelToken).ConfigureAwait(false);
+
             var studios = string.IsNullOrEmpty(video.Value.Studio) ? Array.Empty<string>() : new[] { video.Value.Studio };
 
             return new MetadataResult<Movie>
@@ -77,7 +80,7 @@ namespace JellyJAV.Providers.R18Provider
                     Studios = studios,
                     Genres = video.Value.Genres.ToArray(),
                 },
-                People = this.AddActressesToPeople(video.Value),
+                People = people,
                 HasMetadata = true,
             };
         }
@@ -256,6 +259,30 @@ namespace JellyJAV.Providers.R18Provider
             }
 
             return people;
+        }
+
+        public async Task ReplaceStuckPhotos(IEnumerable<PersonInfo> people, CancellationToken cancelToken)
+        {
+            foreach (var person in people.Where(p => !string.IsNullOrEmpty(p.ImageUrl)))
+            {
+                try
+                {
+                    var saved = this.libraryManager.GetPerson(person.Name);
+                    var photo = saved?.GetImageInfo(ImageType.Primary, 0);
+                    if (saved is null || photo is null || photo.IsLocalFile || photo.Path == person.ImageUrl)
+                    {
+                        continue;
+                    }
+
+                    this.logger.LogInformation("[JellyJAV] Replacing the photo of {Name}, never downloaded from {Url}", person.Name, photo.Path);
+                    saved.SetImage(new ItemImageInfo { Path = person.ImageUrl, Type = ImageType.Primary }, 0);
+                    await saved.UpdateToRepositoryAsync(ItemUpdateType.ImageUpdate, cancelToken).ConfigureAwait(false);
+                }
+                catch (Exception e) when (!cancelToken.IsCancellationRequested)
+                {
+                    this.logger.LogWarning(e, "[JellyJAV] Couldn't replace the photo of {Name}", person.Name);
+                }
+            }
         }
 
         private void AddPerson(PersonInfo p, List<PersonInfo> people)

@@ -79,17 +79,17 @@ namespace JellyJAV.Providers.R18Provider
             if (cover is not null)
             {
                 Add(ImageType.Primary, cover);
-                Add(ImageType.Thumb, cover + FullImageMarker);
+                samples = samples.Count > 0 ? samples : new[] { cover };
+            }
+
+            foreach (var sample in samples.Skip(1).Concat(samples.Take(1)))
+            {
+                Add(ImageType.Thumb, sample + FullImageMarker);
             }
 
             foreach (var sample in samples)
             {
                 Add(ImageType.Backdrop, sample + FullImageMarker);
-            }
-
-            if (cover is not null && samples.Count == 0)
-            {
-                Add(ImageType.Backdrop, cover + FullImageMarker);
             }
 
             return images;
