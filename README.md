@@ -17,8 +17,8 @@ In Jellyfin's library settings, the providers appear under these names:
 
 - The video provider is still called **R18**, so videos matched by older versions keep their ID and refresh normally. That ID is the DMM content id (e.g. `ssni00643`).
 - Videos are looked up on javdatabase.com first. That needs no account. DMM is tried only if javdatabase.com has no match or can't be reached, and only when API credentials are set (see [DMM API fallback](#optional-dmm-api-fallback)).
-- Covers are downloaded from DMM. Wide jacket scans (back + front) are cropped to the front cover with the SkiaSharp library bundled with Jellyfin, so cropping works on Linux, Docker and Windows. The full, uncropped jacket is used as the **Thumb** image.
-- **Backdrops** are the video's sample screenshots listed on javdatabase.com, which may be explicit. If there are none, the full jacket is used. Jellyfin saves one backdrop by default; raise the limit in the library's image settings to get more.
+- Covers are downloaded from DMM. Wide jacket scans (back + front) are cropped to the front cover with the SkiaSharp library bundled with Jellyfin, so cropping works on Linux, Docker and Windows.
+- The **Thumb** and **Backdrops** are the video's sample screenshots listed on javdatabase.com, which may be explicit. The Thumb uses the second one, so it differs from the first backdrop; with only one, both share it. If there are none, the full jacket is used. Jellyfin saves one backdrop by default; raise the limit in the library's image settings to get more.
 - **Logos** are drawn by the plugin: the video's code (e.g. `SSNI-643`) in white with a dark outline, on a transparent background. No source publishes real ones. The system needs at least one font installed; the official Docker image has several.
 - **Actress photos** come from javdatabase.com together with the video. An actress who already has a photo keeps it. Videos found only through the DMM API bring no photos.
 - **Warashi** was down for maintenance (HTTP 503) in December 2026. While it is, it returns nothing.
@@ -95,6 +95,7 @@ Every lookup is logged in Jellyfin's log with the `[JellyJAV]` prefix: the code 
 - **Cover isn't cropped**: Jellyfin is probably using a local image instead (a `poster.jpg`/`folder.jpg` next to the video, or one embedded in the file). Remove it, or use **Refresh metadata** with **Replace existing images**.
 - **Cover shows "Now Printing" or "No Image"**: older versions could save DMM's placeholder as the cover. Use **Refresh metadata** with **Replace existing images** to fix it. If DMM has no real cover, none is saved.
 - **Videos added with an older version have no Thumb, Backdrop, Logo or actress photos**: use **Refresh metadata** with **Search for missing metadata**, and check that **Thumb**, **Backdrop** and **Logo** are enabled in the library's image settings.
+- **Thumb shows the whole jacket**: version 1.0.0.2 and older saved it that way. Use **Refresh metadata** with **Replace existing images**. Videos without sample screenshots keep the jacket.
 - **An actress still has no photo**: older versions could save an address that never loads (Asianscreens or Warashi). Use **Refresh metadata** with **Search for missing metadata** on one of the actress's videos, or on the whole library, to replace it.
 - **Plugin doesn't load or shows an old version**: check that only one `JellyJAV_*` folder exists in `plugins/`, then restart Jellyfin.
 
