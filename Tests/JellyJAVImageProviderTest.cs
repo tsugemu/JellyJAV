@@ -6,7 +6,7 @@ namespace Tests
     using System.Net;
     using System.Threading;
     using System.Threading.Tasks;
-    using JellyJAV.Providers.R18Provider;
+    using JellyJAV.Providers.JellyJAVProvider;
     using MediaBrowser.Controller.Entities.Movies;
     using MediaBrowser.Model.Entities;
     using Microsoft.Extensions.Logging.Abstractions;
@@ -14,7 +14,7 @@ namespace Tests
     using SkiaSharp;
 
     [TestFixture]
-    public class R18ImageProviderTest
+    public class JellyJAVImageProviderTest
     {
         [TestCase("https://pics.dmm.com/mono/movie/n/now_printing/now_printing.jpg", true)]
         [TestCase("https://imgsrc.dmm.com/pics/mono/movie/n/now_printing/now_printing.jpg?q=88&f=.jpg&w=800&h=800", true)]
@@ -25,13 +25,13 @@ namespace Tests
         [TestCase(null, false)]
         public void TestIsPlaceholder(string? url, bool expected)
         {
-            Assert.That(R18ImageProvider.IsPlaceholder(url is null ? null : new Uri(url)), Is.EqualTo(expected));
+            Assert.That(JellyJAVImageProvider.IsPlaceholder(url is null ? null : new Uri(url)), Is.EqualTo(expected));
         }
 
         [Test]
         public void TestSamplesAreThumbsAndBackdrops()
         {
-            var images = R18ImageProvider.CreateImages("https://a/pl.jpg", new[] { "https://a/1.jpg", "https://a/2.jpg" });
+            var images = JellyJAVImageProvider.CreateImages("https://a/pl.jpg", new[] { "https://a/1.jpg", "https://a/2.jpg" });
 
             Assert.Multiple(() =>
             {
@@ -50,7 +50,7 @@ namespace Tests
         [Test]
         public void TestJacketIsThumbAndBackdropWithoutSamples()
         {
-            var images = R18ImageProvider.CreateImages("https://a/pl.jpg", Array.Empty<string>());
+            var images = JellyJAVImageProvider.CreateImages("https://a/pl.jpg", Array.Empty<string>());
 
             Assert.That(images.Select(i => (i.Type, i.Url)), Is.EqualTo(new[]
             {
@@ -63,8 +63,8 @@ namespace Tests
         [Test]
         public void TestImagesWithoutCover()
         {
-            Assert.That(R18ImageProvider.CreateImages(null, Array.Empty<string>()), Is.Empty);
-            Assert.That(R18ImageProvider.CreateImages(null, new[] { "https://a/1.jpg" }).Select(i => i.Type), Is.EqualTo(new[] { ImageType.Thumb, ImageType.Backdrop }));
+            Assert.That(JellyJAVImageProvider.CreateImages(null, Array.Empty<string>()), Is.Empty);
+            Assert.That(JellyJAVImageProvider.CreateImages(null, new[] { "https://a/1.jpg" }).Select(i => i.Type), Is.EqualTo(new[] { ImageType.Thumb, ImageType.Backdrop }));
         }
 
         [TestCase("", 379)]
@@ -82,7 +82,7 @@ namespace Tests
                 context.Response.Close(jacket, true);
             });
 
-            var provider = new R18ImageProvider(NullLogger<R18ImageProvider>.Instance);
+            var provider = new JellyJAVImageProvider(NullLogger<JellyJAVImageProvider>.Instance);
             using var response = await provider.GetImageResponse("http://localhost:18096/pl.jpg" + marker, CancellationToken.None);
             await serving;
 
@@ -103,7 +103,7 @@ namespace Tests
                 Assert.Ignore("JELLYJAV_LIVE not set.");
             }
 
-            var provider = new R18ImageProvider(NullLogger<R18ImageProvider>.Instance);
+            var provider = new JellyJAVImageProvider(NullLogger<JellyJAVImageProvider>.Instance);
 
             var found = (await provider.GetImages(MakeMovie("118abp00200"), CancellationToken.None)).ToList();
             Assert.That(found.Select(i => i.Type).Distinct(), Is.EqualTo(new[] { ImageType.Primary, ImageType.Thumb, ImageType.Backdrop }));
@@ -139,7 +139,7 @@ namespace Tests
 
         private static Movie MakeMovie(string id)
         {
-            return new Movie { ProviderIds = new Dictionary<string, string> { { "R18", id } } };
+            return new Movie { ProviderIds = new Dictionary<string, string> { { "JellyJAV", id } } };
         }
     }
 }

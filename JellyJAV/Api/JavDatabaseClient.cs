@@ -69,7 +69,7 @@ namespace JellyJAV.Api
             return video;
         }
 
-        /// <summary>Loads a video by its DMM content id (the id r18.dev used).</summary>
+        /// <summary>Loads a video by its DMM content id.</summary>
         /// <param name="contentId">The content id. Ex: ssni00643.</param>
         /// <param name="cancelToken">The cancellation token.</param>
         /// <returns>The parsed video, or null if it can't be found.</returns>

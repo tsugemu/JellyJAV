@@ -6,7 +6,7 @@ namespace Tests
     using System.Threading;
     using System.Threading.Tasks;
     using JellyJAV.Providers;
-    using JellyJAV.Providers.R18Provider;
+    using JellyJAV.Providers.JellyJAVProvider;
     using MediaBrowser.Controller.Entities.Movies;
     using MediaBrowser.Model.Drawing;
     using MediaBrowser.Model.Entities;
@@ -15,7 +15,7 @@ namespace Tests
     using SkiaSharp;
 
     [TestFixture]
-    public class R18LogoProviderTest
+    public class JellyJAVLogoProviderTest
     {
         [Test]
         public void TestRendersOutlinedTextOnTransparentBackground()
@@ -48,10 +48,10 @@ namespace Tests
             var movie = new Movie { ProviderIds = new Dictionary<string, string>() };
             if (id is not null)
             {
-                movie.ProviderIds["R18"] = id;
+                movie.ProviderIds["JellyJAV"] = id;
             }
 
-            var response = await new R18LogoProvider(NullLogger<R18LogoProvider>.Instance).GetImage(movie, ImageType.Logo, CancellationToken.None);
+            var response = await new JellyJAVLogoProvider(NullLogger<JellyJAVLogoProvider>.Instance).GetImage(movie, ImageType.Logo, CancellationToken.None);
 
             Assert.That(response.HasImage, Is.EqualTo(expected));
             if (expected)

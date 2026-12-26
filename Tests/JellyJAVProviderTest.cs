@@ -6,7 +6,7 @@ namespace Tests
     using System.Reflection;
     using System.Threading;
     using System.Threading.Tasks;
-    using JellyJAV.Providers.R18Provider;
+    using JellyJAV.Providers.JellyJAVProvider;
     using MediaBrowser.Controller.Entities;
     using MediaBrowser.Controller.Library;
     using MediaBrowser.Model.Entities;
@@ -14,7 +14,7 @@ namespace Tests
     using NUnit.Framework;
 
     [TestFixture]
-    public class R18ProviderTest
+    public class JellyJAVProviderTest
     {
         [Test]
         public void TestActressesGetTheirPhoto()
@@ -31,7 +31,7 @@ namespace Tests
                 releaseDate: null,
                 actressImages: new Dictionary<string, string> { { "Tsukasa Aoi", "https://a/tsukasa-aoi.webp" } });
 
-            var people = new R18Provider(null!, NullLogger<R18Provider>.Instance).AddActressesToPeople(video);
+            var people = new JellyJAVProvider(null!, NullLogger<JellyJAVProvider>.Instance).AddActressesToPeople(video);
 
             Assert.That(people.Select(p => (p.Name, p.ImageUrl)), Is.EqualTo(new[]
             {
@@ -62,7 +62,7 @@ namespace Tests
             try
             {
                 var people = new[] { new PersonInfo { Name = "Kimura Ako", ImageUrl = found! } };
-                await new R18Provider(library, NullLogger<R18Provider>.Instance).ReplaceStuckPhotos(people, CancellationToken.None);
+                await new JellyJAVProvider(library, NullLogger<JellyJAVProvider>.Instance).ReplaceStuckPhotos(people, CancellationToken.None);
             }
             finally
             {

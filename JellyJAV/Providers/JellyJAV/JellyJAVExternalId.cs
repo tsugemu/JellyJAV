@@ -1,21 +1,21 @@
-namespace JellyJAV.Providers.R18Provider
+namespace JellyJAV.Providers.JellyJAVProvider
 {
     using MediaBrowser.Controller.Entities.Movies;
     using MediaBrowser.Controller.Providers;
     using MediaBrowser.Model.Entities;
     using MediaBrowser.Model.Providers;
 
-    /// <summary>External ID for an R18 video.</summary>
-    public class R18ExternalId : IExternalId
+    /// <summary>External ID for a JellyJAV video.</summary>
+    public class JellyJAVExternalId : IExternalId
     {
         /// <inheritdoc />
-        public string ProviderName => "R18";
+        public string ProviderName => "JellyJAV";
 
         /// <inheritdoc />
-        public string Key => "R18";
+        public string Key => "JellyJAV";
 
         /// <inheritdoc />
-        public string UrlFormatString => "https://r18.dev/videos/vod/movies/detail/-/id={0}/";
+        public string UrlFormatString => "https://www.dmm.co.jp/digital/videoa/-/detail/=/cid={0}/";
 
         /// <inheritdoc />
         public ExternalIdMediaType? Type => ExternalIdMediaType.Movie;

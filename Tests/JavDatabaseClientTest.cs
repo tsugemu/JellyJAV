@@ -96,7 +96,7 @@ namespace Tests
             Assert.That(byId.HasValue, Is.True);
             Assert.That(byId!.Value.Code, Is.EqualTo("SSNI-643"));
 
-            // A jav code stored as the "R18" id must work too.
+            // A jav code stored as the "JellyJAV" id must work too.
             var codeAsId = await JavDatabaseClient.LoadVideo("OFJE-646");
             Assert.That(codeAsId.HasValue, Is.True);
             Assert.That(codeAsId!.Value.Id, Is.EqualTo("ofje00646"));

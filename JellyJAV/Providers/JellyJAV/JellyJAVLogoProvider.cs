@@ -1,4 +1,4 @@
-namespace JellyJAV.Providers.R18Provider
+namespace JellyJAV.Providers.JellyJAVProvider
 {
     using System;
     using System.Collections.Generic;
@@ -13,16 +13,16 @@ namespace JellyJAV.Providers.R18Provider
     using MediaBrowser.Model.Entities;
     using Microsoft.Extensions.Logging;
 
-    public class R18LogoProvider : IDynamicImageProvider, IHasOrder
+    public class JellyJAVLogoProvider : IDynamicImageProvider, IHasOrder
     {
-        private readonly ILogger<R18LogoProvider> logger;
+        private readonly ILogger<JellyJAVLogoProvider> logger;
 
-        public R18LogoProvider(ILogger<R18LogoProvider> logger)
+        public JellyJAVLogoProvider(ILogger<JellyJAVLogoProvider> logger)
         {
             this.logger = logger;
         }
 
-        public string Name => "R18";
+        public string Name => "JellyJAV";
 
         public int Order => 99;
 
@@ -35,7 +35,7 @@ namespace JellyJAV.Providers.R18Provider
 
         public Task<DynamicImageResponse> GetImage(BaseItem item, ImageType type, CancellationToken cancellationToken)
         {
-            var id = item.GetProviderId("R18");
+            var id = item.GetProviderId("JellyJAV");
             var code = JavCode.FromContentId(id) ?? JavCode.Normalize(id);
             if (code is null)
             {
