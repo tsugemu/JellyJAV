@@ -9,11 +9,11 @@
         "imageUrl": "https://raw.githubusercontent.com/tsugemu/JellyJAV/main/docs/img/thumb.png",
         "versions": [
             {
-                "checksum": "263df7d51b73bf375fde2a3addc1b02b",
+                "checksum": "f9f5033164fb3aa4c3806db4b31072dc",
                 "changelog": "",
                 "targetAbi": "10.10.7.0",
                 "sourceUrl": "https://github.com/tsugemu/JellyJAV/releases/download/1.0.0.0/jellyjav_1.0.0.0.zip",
-                "timestamp": "2026-12-13T05:54:46Z",
+                "timestamp": "2026-12-26T00:00:21Z",
                 "version": "1.0.0.0"
             }
         ]
