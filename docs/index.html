@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JellyJAV: JAV metadata for Jellyfin</title>
+<meta name="description" content="A Jellyfin plugin that reads the code in your file names and fills in titles, dates, studios, genres, actresses and artwork.">
+<meta name="theme-color" content="#F4F5FA">
+<link rel="canonical" href="https://tsugemu.github.io/JellyJAV/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="JellyJAV">
+<meta property="og:description" content="JAV metadata for Jellyfin.">
+<meta property="og:url" content="https://tsugemu.github.io/JellyJAV/">
+<meta property="og:image" content="https://tsugemu.github.io/JellyJAV/img/social-preview.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" href="img/icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400..800&amp;display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top">
+  <a class="wordmark" href="#main"><img src="img/icon.svg" alt="" width="40" height="40">Jelly<b>JAV</b></a>
+  <nav aria-label="Main">
+    <a href="#artwork">What it saves</a>
+    <a href="#names">File names</a>
+    <a href="#install">Install</a>
+    <a href="https://github.com/tsugemu/JellyJAV">GitHub</a>
+  </nav>
+</header>
+
+<main id="main">
+  <section class="hero">
+    <div class="wrap">
+      <div class="pitch">
+        <h1><b>JAV</b> metadata for <span><img src="img/jellyfin.svg" alt="" width="24" height="24">Jellyfin</span></h1>
+        <p class="lead">Keep the code in the file name. JellyJAV reads it and fills in the title, release date, studio, genres, actresses and artwork.</p>
+        <label for="repo">Plugin repository URL</label>
+        <div class="copy">
+          <input id="repo" readonly value="https://raw.githubusercontent.com/tsugemu/JellyJAV/main/manifest.json">
+          <button type="button">Copy URL</button>
+        </div>
+        <p class="note">Free and open source. Needs Jellyfin 10.10.7 or newer. <a href="#install">Install steps</a></p>
+      </div>
+    </div>
+    <div class="water" aria-hidden="true"><img class="swimmer" src="img/jelly.svg" alt="" width="480" height="420"></div>
+  </section>
+
+  <section class="deep" id="artwork">
+    <div class="wrap">
+      <div class="intro">
+        <h2>One code in, a full library entry out</h2>
+        <p>To show it without showing anyone, we made up a film. This is what the plugin would save for <code>JELLY-001.mkv</code>.</p>
+      </div>
+
+      <div class="pair">
+        <figure>
+          <img src="img/scene.svg" alt="The jellyfish in sunglasses on a beach, next to a red and white parasol" width="800" height="538">
+          <figcaption><strong>Thumb.</strong> A scene from the video, taken from its sample screenshots. If there are two or more, it won't repeat the first backdrop.</figcaption>
+        </figure>
+        <figure>
+          <img class="front" src="img/cover.svg" alt="DVD front cover starring a shy jellyfish in front of a red sun" width="379" height="538">
+          <figcaption><strong>Cover.</strong> The front of the jacket scan, with the back and spine cropped off.</figcaption>
+        </figure>
+      </div>
+
+      <div class="pair">
+        <figure>
+          <div class="screen">
+            <img src="img/backdrop.svg" alt="The jellyfish in a sea of pixels in front of a red sun" width="1600" height="900" loading="lazy">
+            <img class="code" src="img/logo-code.svg" alt="JELLY-001 in white letters with a dark outline" width="551" height="98" loading="lazy">
+          </div>
+          <figcaption><strong>Backdrop and logo.</strong> Backdrops are sample screenshots too. The plugin draws the logo from the code.</figcaption>
+        </figure>
+        <figure>
+          <img class="portrait" src="img/portrait.svg" alt="Portrait of the jellyfish wearing a red bow" width="400" height="600" loading="lazy">
+          <figcaption><strong>Actress photo.</strong> Added only if she doesn't have one yet.</figcaption>
+        </figure>
+      </div>
+
+      <p class="explicit">Sample screenshots may be explicit. If a video has none, the whole jacket is used as thumb and backdrop.</p>
+
+      <dl class="record">
+        <div><dt>Title</dt><dd>A Shy Jellyfish at the Beach</dd></div>
+        <div><dt>Release date</dt><dd>July 20, 2026</dd></div>
+        <div><dt>Studio</dt><dd>Tidepool</dd></div>
+        <div><dt>Genres</dt><dd>Seaside, Comedy</dd></div>
+        <div><dt>Actress</dt><dd>Jelly</dd></div>
+      </dl>
+    </div>
+  </section>
+  <div class="shore" aria-hidden="true"></div>
+
+  <section class="wrap names" id="names">
+    <div>
+      <h2>Will it find your file?</h2>
+      <p>Type a file name to see the code the plugin reads from it. The check runs in this page and sends nothing.</p>
+      <label for="file">File name or path</label>
+      <input id="file" value="abp200.mkv" autocomplete="off" autocapitalize="off" spellcheck="false" aria-describedby="answer">
+      <p id="answer" role="status">JellyJAV will search for <strong>ABP-200</strong>.</p>
+    </div>
+    <img id="face" src="img/jelly-found.svg" alt="" width="480" height="420">
+    <div class="rules">
+      <table>
+        <caption>Names that work</caption>
+        <thead><tr><th scope="col">File name</th><th scope="col">Code</th></tr></thead>
+        <tbody>
+          <tr><td><button type="button">ABP-200.mkv</button></td><td>ABP-200</td></tr>
+          <tr><td><button type="button">some random text abp-200 more random text.mkv</button></td><td>ABP-200</td></tr>
+          <tr><td><button type="button">/media/videos/SSIS-001/SSIS-001.mp4</button></td><td>SSIS-001</td></tr>
+          <tr><td><button type="button">D:\JAV\ssni643.mp4</button></td><td>SSNI-643</td></tr>
+          <tr><td><button type="button">ABP-20.mkv</button></td><td>ABP-020</td></tr>
+        </tbody>
+      </table>
+      <p>With a hyphen, any number of digits works. Without one, the code needs 2 to 6 letters followed by 3 to 5 digits. Folder names are ignored.</p>
+    </div>
+  </section>
+
+  <section class="wrap sources" id="sources">
+    <h2>Where the data comes from</h2>
+    <table>
+      <thead><tr><th scope="col">Name in Jellyfin</th><th scope="col">What it fills in</th><th scope="col">Source</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">JellyJAV</th><td>Videos: metadata, cover, thumb, backdrop, logo and actress photos</td><td><a href="https://www.javdatabase.com">javdatabase.com</a> in English, then the DMM/FANZA API in Japanese if you set it up</td></tr>
+        <tr><th scope="row">Asianscreens</th><td>Actresses: birthdate, birthplace and photo</td><td><a href="https://www.asianscreens.com">asianscreens.com</a></td></tr>
+        <tr><th scope="row">Warashi</th><td>Actresses: birthdate, birthplace and photo</td><td><a href="http://warashi-asian-pornstars.fr">warashi-asian-pornstars.fr</a>, down for maintenance in December 2026</td></tr>
+      </tbody>
+    </table>
+    <p>javdatabase.com needs no account. DMM is asked only when javdatabase.com has no match or can't be reached, and only with your own <a href="https://github.com/tsugemu/JellyJAV#optional-dmm-api-fallback">API credentials</a>.</p>
+  </section>
+
+  <section class="install" id="install">
+    <div class="wrap">
+      <div class="plug">
+        <h2>Plug it in</h2>
+        <img src="img/jelly-plug.svg" alt="The jellyfish about to plug itself into a socket" width="670" height="392" loading="lazy">
+        <p class="warn"><strong>Coming from JellyfinJav?</strong> Uninstall it first. Both plugins use the same names for the actress providers, so each would appear twice. Videos it matched are looked up again by file name.</p>
+      </div>
+      <div class="steps">
+        <h3>Add the plugin</h3>
+        <ol>
+          <li>In Jellyfin, open <b>Dashboard</b>, <b>Plugins</b>, <b>Repositories</b> and click <b>+</b>.</li>
+          <li>Enter any name and this URL:
+            <div class="copy">
+              <input readonly aria-label="Plugin repository URL" value="https://raw.githubusercontent.com/tsugemu/JellyJAV/main/manifest.json">
+              <button type="button">Copy URL</button>
+            </div>
+          </li>
+          <li>Open <b>Catalog</b>, find <b>JellyJAV</b> under Metadata and click <b>Install</b>.</li>
+          <li>Restart Jellyfin.</li>
+        </ol>
+        <h3>Set up the library</h3>
+        <ol start="5">
+          <li>Add a library with the content type <b>Movies</b>, or edit one you have.</li>
+          <li>Under <b>Metadata downloaders</b> and <b>Image fetchers</b>, turn on <b>JellyJAV</b> and move it to the top.</li>
+          <li>Scan the library.</li>
+        </ol>
+        <p>Installing by hand, changing settings or fixing a cover? The <a href="https://github.com/tsugemu/JellyJAV#readme">README</a> covers all three.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="peek" aria-hidden="true"><img src="img/jelly-peek.svg" alt="" width="480" height="220" loading="lazy"></div>
+  <div class="wrap">
+    <p>JellyJAV is an independent plugin and is not part of the Jellyfin project. It hosts no videos. The <a href="https://github.com/jellyfin/jellyfin-ux">Jellyfin logo</a> belongs to the Jellyfin contributors and is used under <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. Licensed under AGPL-3.0-only.</p>
+    <ul>
+      <li><a href="https://github.com/tsugemu/JellyJAV">Source code</a></li>
+      <li><a href="https://github.com/tsugemu/JellyJAV/issues">Report a problem</a></li>
+      <li><a href="https://github.com/tsugemu/JellyJAV/releases">Releases</a></li>
+    </ul>
+  </div>
+</footer>
+
+<script>
+const extractCode = path => {
+  const name = path.slice(Math.max(path.lastIndexOf('/'), path.lastIndexOf('\\')) + 1);
+  const m = name.match(/([A-Za-z]+)-(\d+)/) || name.match(/(?<![A-Za-z])([A-Za-z]{2,6})(\d{3,5})(?!\d)/);
+  return m && `${m[1].toUpperCase()}-${m[2].replace(/^0+(?=\d)/, '').padStart(3, '0')}`;
+};
+
+const file = document.getElementById('file');
+const answer = document.getElementById('answer');
+const face = document.getElementById('face');
+const check = () => {
+  const code = extractCode(file.value);
+  face.src = code ? 'img/jelly-found.svg' : 'img/jelly-lost.svg';
+  if (code) {
+    const strong = document.createElement('strong');
+    strong.textContent = code;
+    answer.replaceChildren('JellyJAV will search for ', strong, '.');
+  } else {
+    answer.textContent = 'No code in that name. Rename the file, or use Identify in Jellyfin and type the code in the JellyJAV field.';
+  }
+};
+file.addEventListener('input', check);
+check();
+
+for (const button of document.querySelectorAll('.rules button')) {
+  console.assert(extractCode(button.textContent) === button.closest('tr').cells[1].textContent, button.textContent);
+  button.addEventListener('click', () => { file.value = button.textContent; check(); });
+}
+
+for (const button of document.querySelectorAll('.copy button')) {
+  const input = button.previousElementSibling;
+  input.addEventListener('focus', () => input.select());
+  button.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(input.value);
+      button.textContent = 'Copied';
+      setTimeout(() => { button.textContent = 'Copy URL'; }, 2000);
+    } catch {
+      input.focus();
+    }
+  });
+}
+</script>
+</body>
+</html>
