@@ -23,7 +23,8 @@ meta = {
     "overview": "JAV metadata providers for Jellyfin.",
     "targetAbi": f"{targetAbi}.0",
     "timestamp": timestamp,
-    "version": version
+    "version": version,
+    "imagePath": "thumb.png"
 }
 
 Path(f"release/{version}").mkdir(parents=True, exist_ok=True)
@@ -39,6 +40,7 @@ subprocess.run([
 
 shutil.copy("JellyJAV/bin/Release/net80/JellyJAV.dll", f"release/{version}/")
 shutil.copy(f"{Path.home()}/.nuget/packages/anglesharp/1.1.2/lib/netstandard2.0/AngleSharp.dll", f"release/{version}/")
+shutil.copy("docs/img/thumb.png", f"release/{version}/")
 
 shutil.make_archive(f"release/jellyjav_{version}", "zip", f"release/{version}/")
 

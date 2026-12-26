@@ -6,6 +6,7 @@
         "description": "JAV metadata providers for Jellyfin.",
         "owner": "tsugemu",
         "overview": "JAV metadata providers for Jellyfin.",
+        "imageUrl": "https://raw.githubusercontent.com/tsugemu/JellyJAV/main/docs/img/thumb.png",
         "versions": [
             {
                 "checksum": "263df7d51b73bf375fde2a3addc1b02b",
