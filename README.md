@@ -11,11 +11,11 @@ In Jellyfin's library settings, the providers appear under these names:
 
 | Name in Jellyfin | Used for | Source | Language |
 |---|---|---|---|
-| **R18** | Videos: metadata, cover, thumb, backdrop, logo and actress photos | [javdatabase.com](https://www.javdatabase.com), then the DMM/FANZA API as an optional fallback | English (javdatabase), Japanese (DMM) |
+| **JellyJAV** | Videos: metadata, cover, thumb, backdrop, logo and actress photos | [javdatabase.com](https://www.javdatabase.com), then the DMM/FANZA API as an optional fallback | English (javdatabase), Japanese (DMM) |
 | **Asianscreens** | Actresses: birthdate, birthplace, photo | [asianscreens.com](https://www.asianscreens.com) | English |
 | **Warashi** | Actresses: birthdate, birthplace, photo | [warashi-asian-pornstars.fr](http://warashi-asian-pornstars.fr) | English |
 
-- The video provider is still called **R18**, so videos matched by older versions keep their ID and refresh normally. That ID is the DMM content id (e.g. `ssni00643`).
+- The **JellyJAV** ID saved with each video is its DMM content id (e.g. `ssni00643`).
 - Videos are looked up on javdatabase.com first. That needs no account. DMM is tried only if javdatabase.com has no match or can't be reached, and only when API credentials are set (see [DMM API fallback](#optional-dmm-api-fallback)).
 - Covers are downloaded from DMM. Wide jacket scans (back + front) are cropped to the front cover with the SkiaSharp library bundled with Jellyfin, so cropping works on Linux, Docker and Windows.
 - The **Thumb** and **Backdrops** are the video's sample screenshots listed on javdatabase.com, which may be explicit. The Thumb uses the second one, so it differs from the first backdrop; with only one, both share it. If there are none, the full jacket is used. Jellyfin saves one backdrop by default; raise the limit in the library's image settings to get more.
@@ -27,7 +27,7 @@ In Jellyfin's library settings, the providers appear under these names:
 Requires **Jellyfin 10.10.7 or newer**.
 
 > [!IMPORTANT]
-> If the original JellyfinJav plugin is installed, uninstall it first. JellyJAV has its own plugin ID, but both plugins register providers with the same names (R18, Asianscreens, Warashi), so they would appear twice in your library settings. Videos already matched keep their IDs.
+> If the original JellyfinJav plugin is installed, uninstall it first. JellyJAV has its own plugin ID, but both plugins register the actress providers with the same names (Asianscreens, Warashi), so they would appear twice in your library settings. Videos it matched are looked up again by file name.
 
 ### Option A: from the plugin repository (recommended)
 1. In Jellyfin, open **Dashboard → Plugins → Repositories** and click **+**.
@@ -48,7 +48,7 @@ Future updates show up in the catalog.
 
 ### Set up the library
 1. Add a library with **Content type: Movies** (or edit an existing one).
-2. Under **Metadata downloaders** and **Image fetchers**, enable **R18** and move it to the top.
+2. Under **Metadata downloaders** and **Image fetchers**, enable **JellyJAV** and move it to the top.
 3. Scan the library.
 
 # Configuration
@@ -86,7 +86,7 @@ The code is normalized to `LETTERS-NUMBER` with at least 3 digits, so these all 
 
 Without a hyphen, the code needs 2–6 letters followed by 3–5 digits (`abp200` works, `abp20` doesn't). With a hyphen, any number of digits works (`ABP-20` becomes `ABP-020`).
 
-If a video isn't matched, use **Identify** and type the code (e.g. `SSNI-643`) or the DMM content id (e.g. `ssni00643`) in the **R18** field.
+If a video isn't matched, use **Identify** and type the code (e.g. `SSNI-643`) or the DMM content id (e.g. `ssni00643`) in the **JellyJAV** field.
 
 # Troubleshooting
 Every lookup is logged in Jellyfin's log with the `[JellyJAV]` prefix: the code that was searched, which source found it, and which cover was offered and cropped.

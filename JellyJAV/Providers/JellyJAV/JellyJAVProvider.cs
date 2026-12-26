@@ -1,4 +1,4 @@
-namespace JellyJAV.Providers.R18Provider
+namespace JellyJAV.Providers.JellyJAVProvider
 {
     using System;
     using System.Collections.Generic;
@@ -17,19 +17,19 @@ namespace JellyJAV.Providers.R18Provider
     using MediaBrowser.Model.Providers;
     using Microsoft.Extensions.Logging;
 
-    /// <summary>The provider for R18 videos.</summary>
-    public class R18Provider : IRemoteMetadataProvider<Movie, MovieInfo>, IHasOrder
+    /// <summary>The provider for JellyJAV videos.</summary>
+    public class JellyJAVProvider : IRemoteMetadataProvider<Movie, MovieInfo>, IHasOrder
     {
         private readonly ILibraryManager libraryManager;
-        private readonly ILogger<R18Provider> logger;
+        private readonly ILogger<JellyJAVProvider> logger;
 
 #pragma warning disable SA1614 // Element parameter documentation should have text
         /// <summary>
-        /// Initializes a new instance of the <see cref="R18Provider"/> class.
+        /// Initializes a new instance of the <see cref="JellyJAVProvider"/> class.
         /// </summary>
         /// <param name="libraryManager"></param>
         /// <param name="logger"></param>
-        public R18Provider(ILibraryManager libraryManager, ILogger<R18Provider> logger)
+        public JellyJAVProvider(ILibraryManager libraryManager, ILogger<JellyJAVProvider> logger)
 #pragma warning restore SA1614 // Element parameter documentation should have text
         {
             this.libraryManager = libraryManager;
@@ -37,7 +37,7 @@ namespace JellyJAV.Providers.R18Provider
         }
 
         /// <inheritdoc />
-        public string Name => "R18";
+        public string Name => "JellyJAV";
 
         /// <inheritdoc />
         public int Order => 99;
@@ -48,7 +48,7 @@ namespace JellyJAV.Providers.R18Provider
             var originalTitle = Utility.GetVideoOriginalTitle(info, this.libraryManager);
             info.Name = originalTitle;
 
-            info.ProviderIds.TryGetValue("R18", out var id);
+            info.ProviderIds.TryGetValue("JellyJAV", out var id);
             var code = Utility.ExtractCodeFromFilename(originalTitle) ?? Utility.ExtractCodeFromFilename(info.Path);
             if (string.IsNullOrEmpty(id) && code is null)
             {
@@ -76,7 +76,7 @@ namespace JellyJAV.Providers.R18Provider
                     Name = Utility.CreateVideoDisplayName(video.Value),
                     PremiereDate = video.Value.ReleaseDate,
                     ProductionYear = video.Value.ReleaseDate?.Year,
-                    ProviderIds = new Dictionary<string, string> { { "R18", video.Value.Id } },
+                    ProviderIds = new Dictionary<string, string> { { "JellyJAV", video.Value.Id } },
                     Studios = studios,
                     Genres = video.Value.Genres.ToArray(),
                 },
@@ -88,7 +88,7 @@ namespace JellyJAV.Providers.R18Provider
         /// <inheritdoc />
         public async Task<IEnumerable<RemoteSearchResult>> GetSearchResults(MovieInfo info, CancellationToken cancelToken)
         {
-            info.ProviderIds.TryGetValue("R18", out var id);
+            info.ProviderIds.TryGetValue("JellyJAV", out var id);
             var code = Utility.ExtractCodeFromFilename(info.Name) ?? Utility.ExtractCodeFromFilename(info.Path);
             if (string.IsNullOrEmpty(id) && code is null)
             {
@@ -104,7 +104,7 @@ namespace JellyJAV.Providers.R18Provider
         public Task<HttpResponseMessage> GetImageResponse(string url, CancellationToken cancelToken)
         {
             // Identify can save the search result's image as the poster, so crop it here too.
-            return R18ImageProvider.GetCroppedImageResponse(url, this.logger, cancelToken);
+            return JellyJAVImageProvider.GetCroppedImageResponse(url, this.logger, cancelToken);
         }
 
         /// <summary>
@@ -113,7 +113,7 @@ namespace JellyJAV.Providers.R18Provider
         /// </summary>
         private async Task<IReadOnlyList<Api.Video>> FindVideos(string? id, string? code, CancellationToken cancelToken)
         {
-            // The "R18" id is normally a content id (ssni00643), but a jav code (SSNI-643) may have been typed in.
+            // The "JellyJAV" id is normally a content id (ssni00643), but a jav code (SSNI-643) may have been typed in.
             if (!string.IsNullOrEmpty(id) && id.Contains('-', StringComparison.Ordinal))
             {
                 code = JavCode.Normalize(id) ?? code;
@@ -219,11 +219,11 @@ namespace JellyJAV.Providers.R18Provider
             return new RemoteSearchResult
             {
                 Name = video.Code + " " + video.Title,
-                ProviderIds = new Dictionary<string, string> { { "R18", video.Id } },
+                ProviderIds = new Dictionary<string, string> { { "JellyJAV", video.Id } },
                 ImageUrl = video.BoxArt ?? video.Cover,
                 PremiereDate = video.ReleaseDate,
                 ProductionYear = video.ReleaseDate?.Year,
-                SearchProviderName = "R18",
+                SearchProviderName = "JellyJAV",
             };
         }
 
@@ -243,7 +243,7 @@ namespace JellyJAV.Providers.R18Provider
 
             if (video.Actresses == null || !video.Actresses.Any())
             {
-                this.logger.LogInformation("[JellyJAV] R18 - No actresses found in video metadata.");
+                this.logger.LogInformation("[JellyJAV] No actresses found in video metadata.");
                 return people;
             }
 

@@ -26,7 +26,6 @@
   </ItemGroup>
 
   <ItemGroup>
-    <None Remove="Api\R18Client.cs~RF1204cac1.TMP" />
     <None Remove="config_page.html" />
   </ItemGroup>
 

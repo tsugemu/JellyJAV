@@ -1,4 +1,4 @@
-namespace JellyJAV.Providers.R18Provider
+namespace JellyJAV.Providers.JellyJAVProvider
 {
     using MediaBrowser.Controller.Entities;
     using MediaBrowser.Controller.Entities.Movies;
@@ -16,23 +16,23 @@ namespace JellyJAV.Providers.R18Provider
     using JellyJAV.Api;
     using Microsoft.Extensions.Logging;
 
-    /// <summary>The provider for R18 video covers.</summary>
-    public class R18ImageProvider : IRemoteImageProvider, IHasOrder
+    /// <summary>The provider for JellyJAV video covers.</summary>
+    public class JellyJAVImageProvider : IRemoteImageProvider, IHasOrder
     {
         private const string FullImageMarker = "#full";
 
         private static readonly HttpClient HttpClient = CreateHttpClient();
-        private readonly ILogger<R18ImageProvider> logger;
+        private readonly ILogger<JellyJAVImageProvider> logger;
 
-        /// <summary>Initializes a new instance of the <see cref="R18ImageProvider"/> class.</summary>
+        /// <summary>Initializes a new instance of the <see cref="JellyJAVImageProvider"/> class.</summary>
         /// <param name="logger">Instance of the <see cref="ILogger"/>.</param>
-        public R18ImageProvider(ILogger<R18ImageProvider> logger)
+        public JellyJAVImageProvider(ILogger<JellyJAVImageProvider> logger)
         {
             this.logger = logger;
         }
 
         /// <inheritdoc />
-        public string Name => "R18";
+        public string Name => "JellyJAV";
 
         /// <inheritdoc />
         public int Order => 99;
@@ -40,7 +40,7 @@ namespace JellyJAV.Providers.R18Provider
         /// <inheritdoc />
         public async Task<IEnumerable<RemoteImageInfo>> GetImages(BaseItem item, CancellationToken cancelToken)
         {
-            var id = item.GetProviderId("R18");
+            var id = item.GetProviderId("JellyJAV");
             if (string.IsNullOrEmpty(id))
             {
                 return Array.Empty<RemoteImageInfo>();
@@ -74,7 +74,7 @@ namespace JellyJAV.Providers.R18Provider
         public static IReadOnlyList<RemoteImageInfo> CreateImages(string? cover, IReadOnlyCollection<string> samples)
         {
             var images = new List<RemoteImageInfo>();
-            void Add(ImageType type, string url) => images.Add(new RemoteImageInfo { ProviderName = "R18", Type = type, Url = url });
+            void Add(ImageType type, string url) => images.Add(new RemoteImageInfo { ProviderName = "JellyJAV", Type = type, Url = url });
 
             if (cover is not null)
             {
